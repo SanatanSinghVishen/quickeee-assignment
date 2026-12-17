@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import ShopPage from './pages/ShopPage';
 import ProductPage from './pages/ProductPage';
 import BagPage from './pages/BagPage';
+import CouponsPage from './pages/CouponsPage';
 
 function PlaceholderRoute({ title }) {
   return (
@@ -26,7 +27,7 @@ function App() {
               <Route path="/shop" element={<ShopPage />} />
               <Route path="/products/:slug" element={<ProductPage />} />
               <Route path="/bag" element={<BagPage />} />
-              <Route path="/coupons" element={<PlaceholderRoute title="Coupons" />} />
+              <Route path="/coupons" element={<CouponsPage />} />
               <Route path="/checkout" element={<PlaceholderRoute title="Checkout & Payment" />} />
               <Route path="/order-success" element={<PlaceholderRoute title="Order Confirmed" />} />
               <Route path="*" element={<Navigate to="/shop" replace />} />

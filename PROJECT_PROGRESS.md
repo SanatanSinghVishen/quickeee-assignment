@@ -2,7 +2,7 @@
 
 ## Current Status
 - **Active Branch**: `feature/chronova-watch-store` (branched from `main` at `f763da1`)
-- **Current Phase**: Phase 3 Complete — Persistent Shopping Bag & Pricing Verified
+- **Current Phase**: Phase 4 Complete — Coupon Engine & Screen Verified
 - **Author Configuration**: `Sanatan Singh Vishen`
 
 ---
@@ -140,3 +140,18 @@
    - Total suite: **25/25 passed**, 0 failed.
 3. **Lint & Build**: `oxlint` (0 warnings, 0 errors); `vite build` passed in 957ms.
 4. **Next Phase**: Phase 4 — Build the Coupons screen (`/coupons`) with Available/Unavailable split, manual code entry, Best Offer highlight, terms expansion, and single-coupon enforcement.
+
+
+---
+
+## Phase 4 — Coupon Engine & Screen Report
+
+1. **Implemented**:
+   - Created `CouponCard.jsx` and `CouponsPage.jsx` (`/coupons`), featuring 6 mock coupons (`FIRST100`, `TIME15`, `WELCOME200`, `CHRONO300`, `ELITE20`, and expired `HERITAGE250`).
+   - Split offers into **Available** and **Unavailable** sections with exact missing-amount / expiration reasons, `"Best Offer"` badge, expandable terms, and copy-code action.
+   - Implemented manual code entry with validation for empty, invalid, expired, and minimum-order errors, plus single-coupon replacement and return to `/bag`.
+2. **Tests Written & Executed**:
+   - `src/test/coupons.test.jsx`: 2/2 passed (Available/Unavailable split, best offer, unlock reasons, manual validation, single-coupon replacement, removal).
+   - Total suite: **27/27 passed**, 0 failed.
+3. **Lint & Build**: `oxlint` (0 warnings, 0 errors); `vite build` passed in 441ms.
+4. **Next Phase**: Phase 5 — Build Checkout & Payment (`/checkout`) with Indian delivery address management, sticky mobile / desktop side-panel order summary, UPI, Card (Luhn/brand detection/no persistence), Net Banking, COD (`< ₹5,000`), and double-tap-locked Pay button.
