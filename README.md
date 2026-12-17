@@ -1,497 +1,174 @@
-# 1Fi Marketplace — Mutual Fund Backed EMI Platform
+# CHRONOVA — Every Second Has a Style.
 
-A modern full-stack web application built for the **1Fi SDE1 Assignment**, showcasing smartphones with flexible EMI plans backed by mutual funds (LAMF). The application faithfully mirrors the existing **1Fi app design system** (`1fi.in` & `app.1fi.in`), retrieves dynamic data via REST APIs powered by **Express.js**, **Prisma ORM**, and **PostgreSQL**, and presents a responsive user experience styled with **Tailwind CSS**.
-
----
-
-## 🌟 Live Demo & Links
-
-- **Frontend (Vercel):** [https://onefi-marketplace.vercel.app](https://onefi-marketplace.vercel.app) *(or your deployed Vercel link)*
-- **Backend API (Render):** [https://onefi-marketplace-api.onrender.com](https://onefi-marketplace-api.onrender.com) *(or your deployed Render link)*
-- **Demo Video (2–5 min):** *(Insert your Google Drive / YouTube link here)*
+> A complete, responsive five-screen frontend watch boutique built with React 19, Vite, Tailwind CSS v4, and a shared deterministic pricing, coupon, and mocked checkout engine.
 
 ---
 
-## 🎨 1Fi Design System Consistency
+## 1. Project Description
 
-The assignment specifically requires maintaining consistency with the existing **1Fi app design**. To achieve pixel-perfect alignment, the exact tokens and component patterns were extracted directly from `1fi.in` and `app.1fi.in`:
+**CHRONOVA** is a curated online watch store implementing the full five-screen e-commerce shopping journey immediately preceding order placement:
 
-| Design Element | 1Fi App Specification | Implementation in This Project |
-| :--- | :--- | :--- |
-| **Primary Purple** | `#6C28D9` / `#712CDC` | Used for active tabs, primary CTAs, accents, and links |
-| **Purple Hover/Active** | `#8852e1` / `#5c22a5` | Used for interactive button hover & active states |
-| **Product Card Surface** | `#EFDAFF` (Lavender) | Matches 1Fi's *Featured Products* & *Best Sellers* card surface |
-| **Card Borders** | `#B3A3BF` with `border-b-[3px]` | Signature 1Fi tactile border design |
-| **CTA Button Effect** | `hover:border-b-[4px]` | 3D press effect signature to 1Fi interactive buttons |
-| **Typography** | `Inter` (Google Fonts) | Loaded weights 300 to 800 with tight tracking on headings |
-| **Floating Navbar** | `rounded-2xl`, `backdrop-blur-md` | Floating card navbar with 1Fi purple logo mark and clean navigation |
-| **Shop Tabs** | 3-tab layout with active indicator | **Top Brands**, **Nearby Stores**, and **1Fi Marketplace** (active) |
+1. **Product Listing** (`/shop` and `/products/:slug`)
+2. **Shopping Bag** (`/bag`)
+3. **Coupons** (`/coupons`)
+4. **Checkout & Payment** (`/checkout`)
+5. **Payment Success** (`/order-success`)
+
+All five screens share a single source of truth via React Context and `localStorage` persistence, using Indian Rupee (`₹`) formatting across every price, discount, delivery threshold, and receipt. No backend server is used; all product, coupon, address, and payment flows run client-side.
 
 ---
 
-## 🛠️ Tech Stack
+## 2. Design Direction
 
-### Frontend
-- **React 19** (Vite SPA)
-- **Tailwind CSS v4** (`@tailwindcss/vite`)
-- **React Router DOM v7** (Dynamic client routing)
-- **Axios** (API communication)
-- **Lucide Icons & SVG**
-
-### Backend
-- **Node.js (v20+)**
-- **Express.js 5** (RESTful API server)
-- **Prisma ORM 6** (Type-safe schema, migrations, and query engine)
-- **CORS & Dotenv**
-
-### Database
-- **PostgreSQL** (Cloud hosted on Neon / Render / Supabase)
+- **Warm Editorial Aesthetic**: Ivory gallery background (`#FAF7F2`), warm sand surfaces (`#F1EBE1`), crisp white product cards (`#FFFFFF`), deep charcoal ink (`#171614`), muted graphite copy (`#5C5852`), brushed gold accents (`#9A7B4F`), and burnt copper highlights (`#C85A32`).
+- **Typography**: `Cormorant Garamond` display headings paired with `Plus Jakarta Sans` UI copy and `tabular-nums` alignment on all currency values.
+- **Bespoke Watch Imagery**: 12 locally bundled studio watch photographs in `client/public/images/watches/`.
 
 ---
 
-## 📐 Architecture & Database Schema
+## 3. Technology Stack
 
-```mermaid
-erDiagram
-    PRODUCT ||--o{ VARIANT : "has many"
-    VARIANT ||--o{ EMI_PLAN : "has many"
-
-    PRODUCT {
-        int id PK
-        string name
-        string slug UK
-        string brand
-        string category
-        string description
-        float rating
-        datetime createdAt
-    }
-
-    VARIANT {
-        int id PK
-        int productId FK
-        string color
-        string colorHex
-        string storage
-        float mrp
-        float price
-        float discount
-        string[] images
-        boolean inStock
-        datetime createdAt
-    }
-
-    EMI_PLAN {
-        int id PK
-        int variantId FK
-        int tenure
-        float monthlyPayment
-        float interestRate
-        float totalAmount
-        float downPayment
-        float processingFee
-        float cashback
-        string cashbackLabel
-        string provider
-        boolean isRecommended
-    }
-```
-
-### Prisma Schema (`server/prisma/schema.prisma`)
-
-```prisma
-datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
-}
-
-generator client {
-  provider = "prisma-client-js"
-}
-
-model Product {
-  id          Int       @id @default(autoincrement())
-  name        String
-  slug        String    @unique
-  brand       String
-  category    String
-  description String?
-  rating      Float?    @default(4.2)
-  variants    Variant[]
-  createdAt   DateTime  @default(now())
-}
-
-model Variant {
-  id        Int       @id @default(autoincrement())
-  productId Int
-  product   Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
-  color     String
-  colorHex  String?
-  storage   String
-  mrp       Float
-  price     Float
-  discount  Float?
-  images    String[]
-  inStock   Boolean   @default(true)
-  emiPlans  EMIPlan[]
-  createdAt DateTime  @default(now())
-
-  @@unique([productId, color, storage])
-}
-
-model EMIPlan {
-  id             Int     @id @default(autoincrement())
-  variantId      Int
-  variant        Variant @relation(fields: [variantId], references: [id], onDelete: Cascade)
-  tenure         Int
-  monthlyPayment Float
-  interestRate   Float
-  totalAmount    Float
-  downPayment    Float?  @default(0)
-  processingFee  Float?  @default(0)
-  cashback       Float?
-  cashbackLabel  String?
-  provider       String?
-  isRecommended  Boolean @default(false)
-}
-```
+- **Framework**: React `19.2.8` + React Router DOM `7.18.3`
+- **Build Tool**: Vite `8.2.2`
+- **Styling**: Tailwind CSS `4.3.3` (`@tailwindcss/vite`)
+- **Linting**: Oxlint `1.79.0`
+- **Testing**: Vitest `5.1.2`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, `jsdom`
+- **Deployment Target**: Vercel static SPA (`vercel.json` and `client/vercel.json`)
 
 ---
 
-## 📱 Products & Seed Data Summary
+## 4. Installation & Commands
 
-The database is seeded with **3 flagship smartphones**, each with **2 to 3 variants** and **4 EMI plans per variant**:
+Run all commands from the `client/` directory:
 
-1. **Apple iPhone 16 Pro** (`/products/apple-iphone-16-pro`)
-   - **Variants:**
-     - Natural Titanium (`#B0A08E`) — 256 GB (MRP: ₹1,34,900 \| Price: ₹1,31,900)
-     - Black Titanium (`#3C3C3C`) — 512 GB (MRP: ₹1,57,900 \| Price: ₹1,54,900)
-     - Desert Titanium (`#C4A77D`) — 256 GB (MRP: ₹1,34,900 \| Price: ₹1,31,900)
-   - **EMI Plans:** 3 months (0%), 6 months (0% + ₹2,000 Cashback), 9 months (5.5%), 12 months (10.5%).
-
-2. **Samsung Galaxy S24 Ultra** (`/products/samsung-galaxy-s24-ultra`)
-   - **Variants:**
-     - Titanium Gray (`#8A8A8A`) — 256 GB (MRP: ₹1,29,999 \| Price: ₹1,21,999)
-     - Titanium Violet (`#A688B1`) — 512 GB (MRP: ₹1,44,999 \| Price: ₹1,36,999)
-   - **EMI Plans:** 3 months (0%), 6 months (0% + ₹1,500 Cashback), 9 months (5.5%), 12 months (10.5%).
-
-3. **OnePlus 13** (`/products/oneplus-13`)
-   - **Variants:**
-     - Midnight Ocean (`#1A3A5C`) — 256 GB (MRP: ₹69,999 \| Price: ₹66,999)
-     - Arctic Dawn (`#E8E4DF`) — 512 GB (MRP: ₹76,999 \| Price: ₹73,999)
-   - **EMI Plans:** 3 months (0%), 6 months (0% + ₹1,000 Cashback), 9 months (5.5%), 12 months (10.5%).
-
----
-
-## 🔌 API Endpoints & Example Responses
-
-### 1. Health Check
-- **`GET /api/health`**
-- **Response:**
-  ```json
-  {
-    "status": "ok",
-    "timestamp": "2026-09-03T13:00:00.000Z"
-  }
-  ```
-
-### 2. Get All Products (Marketplace Listing)
-- **`GET /api/products`**
-- **Response:**
-  ```json
-  {
-    "success": true,
-    "source": "postgresql",
-    "data": [
-      {
-        "id": 1,
-        "name": "Apple iPhone 16 Pro",
-        "slug": "apple-iphone-16-pro",
-        "brand": "Apple",
-        "category": "Smartphones",
-        "description": "iPhone 16 Pro features a Grade 5 titanium design...",
-        "rating": 4.5,
-        "variants": [
-          {
-            "id": 1,
-            "color": "Natural Titanium",
-            "colorHex": "#B0A08E",
-            "storage": "256 GB",
-            "price": 131900,
-            "mrp": 134900,
-            "discount": 2,
-            "images": [
-              "/images/iphone16pro-natural-1.webp",
-              "/images/iphone16pro-natural-2.webp"
-            ],
-            "inStock": true
-          }
-        ]
-      }
-    ]
-  }
-  ```
-
-### 3. Get Product Details (by Slug or ID)
-- **`GET /api/products/:slug`** or **`GET /api/products/:id`**
-- **Examples:**
-  - `/api/products/apple-iphone-16-pro`
-  - `/api/products/samsung-galaxy-s24-ultra`
-  - `/api/products/oneplus-13`
-  - `/api/products/1`
-- **Response:**
-  ```json
-  {
-    "success": true,
-    "source": "postgresql",
-    "data": {
-      "id": 1,
-      "name": "Apple iPhone 16 Pro",
-      "slug": "apple-iphone-16-pro",
-      "brand": "Apple",
-      "category": "Smartphones",
-      "description": "iPhone 16 Pro features a Grade 5 titanium design, the A18 Pro chip...",
-      "rating": 4.5,
-      "variants": [
-        {
-          "id": 1,
-          "productId": 1,
-          "color": "Natural Titanium",
-          "colorHex": "#B0A08E",
-          "storage": "256 GB",
-          "mrp": 134900,
-          "price": 131900,
-          "discount": 2,
-          "images": [
-            "/images/iphone16pro-natural-1.webp",
-            "/images/iphone16pro-natural-2.webp"
-          ],
-          "inStock": true,
-          "emiPlans": [
-            {
-              "id": 1,
-              "variantId": 1,
-              "tenure": 3,
-              "monthlyPayment": 43967,
-              "interestRate": 0,
-              "totalAmount": 131900,
-              "downPayment": 0,
-              "processingFee": 0,
-              "cashback": null,
-              "cashbackLabel": null,
-              "provider": "1Fi MF Partner",
-              "isRecommended": false
-            },
-            {
-              "id": 2,
-              "variantId": 1,
-              "tenure": 6,
-              "monthlyPayment": 21983,
-              "interestRate": 0,
-              "totalAmount": 131900,
-              "downPayment": 0,
-              "processingFee": 0,
-              "cashback": 2000,
-              "cashbackLabel": "₹2,000 cashback via mutual fund",
-              "provider": "1Fi MF Partner",
-              "isRecommended": true
-            }
-          ]
-        }
-      ]
-    }
-  }
-  ```
-
----
-
-## 🚀 Setup and Run Instructions
-
-### Prerequisites
-- [Node.js](https://nodejs.org/) v18 or higher
-- [npm](https://www.npmjs.com/) v9 or higher
-- A PostgreSQL database instance (Neon / Supabase / Render or local)
-
----
-
-### Step 1: Clone the Repository
-```bash
-git clone https://github.com/<your-username>/1fi-marketplace.git
-cd 1fi-marketplace
-```
-
----
-
-### Step 2: Configure & Run Backend Server
-
-```bash
-cd server
-
-# Install dependencies
-npm install
-
-# Configure environment variables
-cp .env.example .env
-```
-
-Edit `server/.env` with your PostgreSQL database URL:
-```env
-DATABASE_URL="postgresql://username:password@your-host:5432/onefi_marketplace?sslmode=require"
-PORT=5000
-```
-
-> **Note:** The server includes a built-in fallback dataset. If PostgreSQL is not connected yet, it will seamlessly serve the seed data and inform you in the console, so you can preview the app immediately!
-
-#### Generate Prisma Client & Push Schema to Database:
-```bash
-# Generate Prisma Client
-npx prisma generate
-
-# Push schema to PostgreSQL database
-npx prisma db push
-
-# Seed products, variants, and EMI plans into PostgreSQL
-npm run seed
-```
-
-#### Start Express Server:
-```bash
-npm run dev
-# Server will run on http://localhost:5000
-```
-
----
-
-### Step 3: Configure & Run Frontend Client
-
-Open a new terminal window:
 ```bash
 cd client
-
-# Install dependencies
 npm install
+```
 
-# (Optional) Set backend URL if not using proxy
-# cp .env.example .env
-
-# Start Vite dev server
+### Development
+```bash
 npm run dev
-# Frontend will run on http://localhost:3000
 ```
+Starts the Vite dev server on `http://localhost:3000`.
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
----
-
-## 🚢 Deployment Guide
-
-### Option A: 1-Click Render Blueprint (Full Stack)
-The repository includes a ready-to-use [`render.yaml`](file:///d:/1fi%20Marketplace/render.yaml) Blueprint:
-1. Push your code to GitHub.
-2. In [Render](https://dashboard.render.com), click **New** → **Blueprint**.
-3. Select this repository.
-4. Render automatically configures:
-   - **`onefi-marketplace-api`** (Node.js Web Service on port 5000 with Prisma migrations & seed).
-   - **`onefi-marketplace-web`** (Static Site with SPA rewrites connected to the API).
-5. Set `DATABASE_URL` in the Render dashboard for your PostgreSQL instance.
-
----
-
-### Option B: Deploy Backend on Render & Frontend on Vercel
-
-#### 1. Backend on Render
-1. Create a **Web Service** on [Render](https://render.com).
-2. Connect your GitHub repository and set **Root Directory** to `server`.
-3. Set **Build Command**: `npm run build` (or `npm install && npx prisma generate && npx prisma db push && npm run seed`)
-4. Set **Start Command**: `npm start`
-5. Add Environment Variables:
-   - `DATABASE_URL`: Your PostgreSQL connection string (e.g. from Neon, Supabase, or Render)
-   - `PORT`: `5000`
-   - `CLIENT_URL`: Your Vercel frontend URL (e.g., `https://onefi-marketplace.vercel.app`, or `*`)
-
-#### 2. Frontend on Vercel
-1. Import the repository into [Vercel](https://vercel.com).
-2. If importing root: Vercel will automatically use [`vercel.json`](file:///d:/1fi%20Marketplace/vercel.json). If setting **Root Directory** to `client`, Vercel uses [`client/vercel.json`](file:///d:/1fi%20Marketplace/client/vercel.json) with pre-configured SPA routing rewrites.
-3. Add Environment Variable:
-   - `VITE_API_URL`: Your Render backend service URL (e.g., `https://onefi-marketplace-api.onrender.com`)
-4. Click **Deploy**. Both deep links (`/shop`, `/products/:slug`) and browser refresh work flawlessly out of the box!
-
----
-
-## 🧪 Verification & Testing
-
-- **Backend Health & Products API:**
-  ```bash
-  # Check backend health
-  curl http://localhost:5000/api/health
-
-  # Check products list
-  curl http://localhost:5000/api/products
-  ```
-- **Client Lint & Production Build:**
-  ```bash
-  cd client
-  npm run lint   # 0 errors, 0 warnings
-  npm run build  # Vite production bundle
-  ```
-
----
-
-## 📂 Project Structure
-
+### Production Build & Preview
+```bash
+npm run build
+npm run preview
 ```
-1fi-marketplace/
-├── render.yaml                       # Render Blueprint (Infrastructure-as-Code)
-├── vercel.json                       # Vercel monorepo deployment config
-├── client/                           # React 19 Frontend (Vite + Tailwind v4)
-│   ├── vercel.json                   # Vercel SPA routing & asset cache rules
-│   ├── .env.example                  # Client environment template (VITE_API_URL)
-│   ├── public/
-│   │   ├── favicon.svg               # Official 1Fi vector logo glyph
-│   │   ├── icons.svg                 # 1Fi SVG symbol sprite
-│   │   └── images/                   # Smartphone flagship images (.webp)
-│   ├── src/
-│   │   ├── api/
-│   │   │   ├── products.js           # Axios API client with dynamic live & fallback
-│   │   │   └── mockData.js           # Client fallback dataset for 100% uptime
-│   │   ├── components/
-│   │   │   ├── Navbar.jsx            # 1Fi floating navigation with official logo & mobile menu
-│   │   │   ├── ShopTabs.jsx          # Top Brands / Nearby Stores / 1Fi Marketplace tabs
-│   │   │   ├── ProductCard.jsx       # 1Fi tactile product card (#EFDAFF) with EMI teaser & colors
-│   │   │   ├── ProductGallery.jsx    # Image viewer with thumbnail carousel
-│   │   │   ├── VariantSelector.jsx   # Color swatches + storage chips
-│   │   │   ├── EMIPlanCard.jsx       # Selectable EMI plan card with cashbacks
-│   │   │   ├── EMIPlanList.jsx       # EMI plans list container
-│   │   │   ├── ProceedButton.jsx     # Tactile 1Fi press effect CTA button
-│   │   │   ├── CheckoutModal.jsx     # 1Fi Mutual Fund Lien Checkout Sheet & OTP verification
-│   │   │   └── Footer.jsx            # Authentic 1Fi footer with AMFI note & disclaimers
-│   │   ├── pages/
-│   │   │   ├── ShopPage.jsx          # /shop with brand filter pills, search & LAMF guide
-│   │   │   └── ProductPage.jsx       # /products/:slug dynamic detail page
-│   │   ├── App.jsx                   # React Router DOM v7 layout
-│   │   ├── main.jsx
-│   │   └── index.css                 # Tailwind v4 & Google Font Inter
-│   ├── index.html                    # 1Fi branding, SEO & SVG favicon
-│   ├── vite.config.js                # Vite proxy & Tailwind plugin
-│   └── package.json
-└── server/                           # Express.js 5 REST API Server
-    ├── .env                          # Server environment config
-    ├── prisma/
-    │   ├── schema.prisma             # PostgreSQL schema (Product, Variant, EMIPlan)
-    │   └── seed.js                   # Seed script for 3 flagship smartphones
-    ├── src/
-    │   ├── controllers/
-    │   │   └── productController.js  # Controller with PostgreSQL & seed fallback
-    │   ├── data/
-    │   │   └── productsData.js       # Seed dataset
-    │   ├── routes/
-    │   │   └── products.js           # REST routes (/api/products)
-    │   └── index.js                  # Express app entry point with dynamic CORS
-    └── package.json
+Outputs the production bundle to `client/dist/`.
+
+### Linting & Testing
+```bash
+npm run lint
+npm test
 ```
 
 ---
 
-## 👨‍💻 Author
-- **Role Applied:** SDE Intern at 1Fi
-- **Submission Date:** September 2026
+## 5. Application Features
+
+### Screen 1 — Product Listing (`/shop` & `/products/:slug`)
+- **12 watches** across 6 categories: `Minimal`, `Classic`, `Chronograph`, `Smart`, `Adventure`, and `Luxury`.
+- Inline watch variant selection (dial colour, strap colour & material, case size, finish) directly on cards and detail pages.
+- Dynamic discount percentage calculation (`((MRP - Selling Price) / MRP) * 100`).
+- Sorting (`Featured`, `Price: Low to High`, `Price: High to Low`, `Highest Discount`), category tabs, price range filter, in-stock filter, wishlist filter, and keyword search.
+- Out-of-stock variant/product blocking, loading skeleton state, empty filter state, and live shopping bag counter in the header.
+
+### Screen 2 — Shopping Bag (`/bag`)
+- Line items displaying watch photo, brand, name, selected variant, unit price, struck-through MRP, quantity stepper, inline variant switcher, and item removal with **Undo**.
+- Real-time **Price Breakdown**: Total MRP, Product Discount, Merchandise Subtotal, Coupon Discount, Delivery Fee, Final Payable Amount, and total savings callout.
+- Dynamic delivery threshold banner (`"Add ₹X more for free delivery"` when subtotal is `₹999` or below).
+- Applied coupon badge with removal and direct navigation to `/coupons`.
+- Empty bag state with link back to `/shop`.
+
+### Screen 3 — Coupons (`/coupons`)
+- **6 coupons** (`FIRST100`, `TIME15`, `WELCOME200`, `CHRONO300`, `ELITE20`, and expired `HERITAGE250`) covering flat and percentage-with-cap discounts.
+- Split into **Available** and **Unavailable** sections with exact unlock/expiry explanations and `"Best Offer"` highlighting.
+- Manual coupon code entry with validation errors (empty, invalid, expired, minimum order not met), expandable terms, and copy-code action.
+- Single active coupon enforcement; applying replaces any prior coupon and returns to `/bag`.
+
+### Screen 4 — Checkout & Payment (`/checkout`)
+- Saved Indian delivery addresses with switching, adding, and editing (validating full name, 10-digit mobile starting `6–9`, house, street, city, state, 6-digit PIN code).
+- Responsive order summary (desktop side panel + mobile sticky bottom Pay bar).
+- Four mocked payment methods:
+  - **UPI**: Google Pay, PhonePe, Paytm quick picks + UPI ID validation (including `fail@upi` mock decline with retry).
+  - **Card**: Grouped 4-digit card number formatting, Visa / Mastercard / RuPay brand detection, Luhn checksum, expiry `MM/YY`, and 3-digit CVV validation.
+  - **Net Banking**: Popular bank quick picks + full Indian bank dropdown.
+  - **Cash on Delivery**: Enabled strictly below `₹5,000`; disabled with explanation at `₹5,000` or above.
+- Pay button displays exact payable amount, stays disabled until address & payment method are valid, shows processing spinner, and prevents duplicate submissions.
+
+### Screen 5 — Payment Success (`/order-success`)
+- Tasteful animated confirmation checkmark, Order ID (`CHR-YYYY-XXXXXX`), amount paid, payment method, order date & time, estimated delivery date, delivery address, and purchased watch summary.
+- Stores an immutable order snapshot and supports downloadable `.txt` receipt.
+- **Continue Shopping** clears the bag and applied coupon, resets checkout state, preserves order history, and returns to `/shop`.
+
+---
+
+## 6. Application Architecture
+
+```text
+client/src/
+├── api/
+│   ├── mockData.js          # Central 12-watch catalogue & 6 categories
+│   └── products.js          # Local async catalogue accessor
+├── config/
+│   └── brand.js             # CHRONOVA branding & configurable author name
+├── context/
+│   ├── storeContextValue.js # React context & useStore hook
+│   └── StoreContext.jsx     # Persistent bag, coupon, wishlist, address, order state
+├── domain/
+│   ├── coupons.js           # Coupon definitions, expiry, min-order & partition logic
+│   ├── orders.js            # Order ID, delivery estimate & immutable snapshot builder
+│   ├── pricing.js           # Dynamic discount %, hydration & deterministic totals
+│   └── validation.js        # Address, UPI, Card (Luhn/brand/expiry) & bank helpers
+├── components/              # Reusable UI components across all 5 screens
+├── pages/                   # ShopPage, ProductPage, BagPage, CouponsPage, CheckoutPage, OrderSuccessPage
+├── utils/
+│   ├── currency.js          # Indian Rupee (en-IN) formatter
+│   └── imageHelper.js       # Static asset resolver with watch placeholder fallback
+└── test/                    # Vitest unit, component, integration & E2E suites
+```
+
+---
+
+## 7. Important Business Rules
+
+- **Discount %**: Dynamically calculated as `Math.round(((MRP - Selling Price) / MRP) * 100)`.
+- **Delivery Fee**: Free when merchandise subtotal is strictly greater than `₹999`; otherwise `₹49`.
+- **Coupon Eligibility**: Checked against merchandise subtotal (after product discounts, before coupon & delivery) and expiry date. Discount never exceeds merchandise subtotal; invalid coupons are auto-removed if cart subtotal drops.
+- **COD Eligibility**: Strictly available only when final amount payable is below `₹5,000`.
+- **Sensitive Payment Data**: Card numbers, expiry dates, and CVV are kept purely in component memory during checkout and are never persisted to `localStorage`, `sessionStorage`, logs, or order snapshots.
+- **Authoritative Price Hydration**: Persisted bag items store only `productId`, `variantId`, and `quantity`, and resolve authoritative prices from `mockWatches` on load.
+
+---
+
+## 8. Testing Approach
+
+Tested with **Vitest** and **React Testing Library**:
+- **Unit tests (`domain.test.js`)**: Pricing, delivery thresholds, hydration, coupon eligibility/caps/expiry, address/UPI/card/Luhn validation, and order snapshot security.
+- **Feature & Integration tests (`branding.test.jsx`, `listing.test.jsx`, `bag.test.jsx`, `coupons.test.jsx`, `checkout.test.jsx`, `assetsAndResponsive.test.jsx`)**: Every screen's controls, edge cases, local storage persistence, asset integrity, and footer visibility.
+- **End-to-End journey (`orderSuccessAndE2E.test.jsx`)**: Full 19-step flow from browsing watches through payment confirmation and bag reset.
+
+---
+
+## 9. Deployment Instructions (Vercel)
+
+Root `vercel.json` is preconfigured for Vite SPA deployment:
+1. Import the repository into Vercel with root directory `.` (uses `cd client && npm install && npm run build` and output `client/dist`).
+2. Deploy and verify all 5 routes (`/shop`, `/bag`, `/coupons`, `/checkout`, `/order-success`) work on hard refresh via SPA rewrites.
+
+---
+
+## 10. Screenshots & Demo Checklist
+
+- Screenshots (Desktop `1440px` & Mobile `360px` across all 5 screens): *To be captured from your deployed/local browser build before final submission.*
+- 1–2 minute walkthrough video: *To be recorded against the live deployed site.*
+
+---
+
+## 11. Known Limitations & Future Improvements
+
+- **Known Limitations**: All catalogue data, inventory counts, address book, and payment authorizations are mocked client-side; no real payment gateway or backend persistence is connected.
+- **Future Improvements**: Multi-angle watch gallery photos per variant, URL-synced filter state, order history drawer, and backend inventory integration when moving to production.
