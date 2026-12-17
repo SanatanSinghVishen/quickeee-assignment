@@ -1,0 +1,90 @@
+# Chronova Watch Store — Project Progress & Engineering Audit
+
+## Current Status
+- **Active Branch**: `feature/chronova-watch-store` (branched from `main` at `f763da1`)
+- **Current Phase**: Phase 0 Complete — Repository Audit & Baseline Verified
+- **Author Configuration**: `Sanatan Singh Vishen`
+
+---
+
+## Phase 0 — Repository Audit Report
+
+### 1. Technology Stack Report
+- **Frontend (`client/`)**:
+  - Framework: React `^19.2.8` with React Router (`react-router-dom ^7.18.3`)
+  - Language: JavaScript (ES Modules, JSX)
+  - Build Tool: Vite `^8.2.2` + `@vitejs/plugin-react ^6.1.0`
+  - Styling: Tailwind CSS v4 (`@tailwindcss/vite ^4.3.3`) + Google Fonts (`Inter`)
+  - Linter: Oxlint (`oxlint ^1.79.0`, configured in `client/.oxlintrc.json`)
+  - HTTP Client: `axios ^1.20.0` (used for legacy `/api/products` calls with local mock fallback)
+  - Package Manager: `npm` (`12.0.2`, Node `v24.20.0`)
+- **Legacy Backend (`server/`)**:
+  - Express `^5.2.1`, Prisma `^6.19.3`, Nodemon, CORS, dotenv
+  - Serves smartphone catalog & mutual-fund EMI plans via PostgreSQL/Prisma
+  - **Assignment alignment**: Assignment explicitly mandates **NO BACKEND** ("None. Mock it.").
+- **Deployment Config**:
+  - Root `vercel.json` builds `client/` and outputs `client/dist` with SPA rewrite rules.
+  - `client/vercel.json` defines SPA rewrites and asset cache headers.
+  - `render.yaml` defines legacy Render deployment for `onefi-marketplace-api` and `onefi-marketplace-web`.
+
+### 2. Existing Architecture Overview
+- Entry point: `client/src/main.jsx` renders `App.jsx` inside `StrictMode`.
+- Routing (`client/src/App.jsx`):
+  - `/` → redirects to `/shop`
+  - `/shop` → `ShopPage.jsx` (1Fi Marketplace tabs, brand filter, search, LAMF explainer)
+  - `/products/:slug` → `ProductPage.jsx` (Gallery, VariantSelector, EMIPlanList, ProceedButton, CheckoutModal)
+- Data & Utilities:
+  - `client/src/api/mockData.js`: 3 smartphones (iPhone 16 Pro, Samsung S24 Ultra, OnePlus 13) with RAM/storage + mutual-fund EMI plans.
+  - `client/src/api/products.js`: Axios wrapper calling `/api/products` with fallback to `mockProducts`.
+  - `client/src/utils/imageHelper.js`: Resolves local `/images/...` paths with `/placeholder.svg` fallback.
+- State & Persistence:
+  - Local React `useState` / `useEffect` only; no global cart state, no `localStorage` persistence, no coupon engine, no multi-screen checkout/success flow.
+- Testing Framework:
+  - **None configured** (`client/package.json` has `dev`, `build`, `lint`, `preview`, no `test` script).
+
+### 3. Audit Categorization (Keep / Modify / Remove)
+
+#### A. KEEP (Reusable Infrastructure)
+- Vite + React 19 + React Router v7 + Tailwind CSS v4 toolchain (`client/package.json`, `client/vite.config.js` build setup, `client/.oxlintrc.json`).
+- `vercel.json` and `client/vercel.json` SPA rewrite and static cache rules.
+- `client/src/utils/imageHelper.js` image resolution helper with `/placeholder.svg` fallback.
+- `client/src/components/ProductGallery.jsx` gallery structure (adaptable to watch photography & Chronova styling).
+- `client/src/components/Navbar.jsx`, `Footer.jsx`, `ProductCard.jsx`, `VariantSelector.jsx` structural skeletons (to be re-styled and extended).
+- `Intl.NumberFormat('en-IN')` INR currency formatting convention (centralized into a shared formatter utility).
+
+#### B. MODIFY (Adapt to Chronova Watch Store)
+- `client/index.html` and `client/src/index.css`: Update title, meta, theme color, editorial serif + clean sans typography, and Chronova warm ivory/charcoal/copper tokens.
+- `client/public/favicon.svg` & `client/public/placeholder.svg`: Replace 1Fi purple lightning branding with Chronova timepiece monogram and watch placeholder.
+- `client/src/App.jsx`: Add shared Store/Cart/Coupon/Order Context Provider and routes for the 5 connected screens (`/shop`, `/products/:slug`, `/bag`, `/coupons`, `/checkout`, `/order-success`).
+- `client/src/pages/ShopPage.jsx` & `ProductCard.jsx`: Replace smartphone/1Fi UI with Chronova Watch Listing (12+ watches, 6 categories, sort by price asc/desc & discount, filters, search, wishlist, functional variant selection, Add to Bag).
+- `client/src/components/VariantSelector.jsx`: Adapt from color + storage (`256 GB`) to watch attributes (dial colour, strap colour & material, case size, finish).
+- `client/src/components/Navbar.jsx`: Replace 1Fi links with Chronova navigation + Shopping Bag icon with live item count badge.
+- `client/src/components/Footer.jsx`: Replace 1Fi copy/links with Chronova branding + mandatory visible footer `"Made with ❤️ by Sanatan Singh Vishen"`.
+
+#### C. REMOVE (Obsolete Smartphone / Mutual Fund / Backend Code)
+- `client/src/components/EMIPlanCard.jsx`, `client/src/components/EMIPlanList.jsx`, `client/src/components/ProceedButton.jsx`, `client/src/components/CheckoutModal.jsx`, `client/src/components/ShopTabs.jsx`: Mutual-fund EMI & smartphone lien-marking checkout modal.
+- `client/public/images/*.webp` (smartphone photos) and `client/src/assets/hero.png`, `client/src/assets/vite.svg`.
+- `axios` dependency & `/api` proxy coupling (replace with pure local mock catalogue & async simulation, zero backend dependency).
+- `server/` directory (`server/prisma/`, `server/src/`, `server/public/images/`, etc.) and `render.yaml` (assignment explicitly states NO BACKEND).
+
+### 4. Baseline Verification Results
+- `npm install` in `client/`: Succeeded (72 packages installed).
+- `npm run lint` (`oxlint`): **Passed** — 0 warnings, 0 errors across 18 files.
+- `npm run build` (`vite build`): **Passed** — 94 modules transformed, built `dist/` in 772ms.
+- Pre-existing test suite: None present.
+
+### 5. Identified Risks & Mitigation
+1. **No existing test framework**: Will install `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, and `jsdom` (compatible with Vite 8 / React 19), plus Playwright/browser E2E verification.
+2. **Watch photography consistency**: Will generate cohesive, studio-quality local watch photography bundled in `client/public/images/watches/` so zero external URLs can break.
+3. **Price & coupon synchronization**: Centralize all currency formatting, cart pricing, delivery threshold (`> ₹999` free, else `₹49`), coupon validation, and COD eligibility (`< ₹5,000`) into pure tested domain modules (`client/src/domain/`), and re-hydrate persisted cart items against authoritative catalogue prices on load.
+4. **Sensitive card data protection**: Never store card number, CVV, or expiry in `localStorage`, `sessionStorage`, logs, or order snapshots.
+
+### 6. Phased Implementation Roadmap
+- **Phase 0**: Repository audit, branch setup (`feature/chronova-watch-store`), baseline check. *(Done)*
+- **Phase 1**: Rebranding to CHRONOVA, remove `server/` & 1Fi/smartphone/MF code, install Vitest + RTL, update branding, favicon, typography, Navbar, Footer (`Made with ❤️ by Sanatan Singh Vishen`), and test suite.
+- **Phase 2**: Watch Catalogue (12+ watches across 6 categories, dynamic discount %, studio watch images) + Product Listing screen + Product Detail view + tests.
+- **Phase 3**: Shared Store Context, localStorage persistence, deterministic Pricing Engine, Shopping Bag screen (`/bag`) + tests.
+- **Phase 4**: Coupon Engine (6 coupons: flat & percentage with caps, expiry, min-order, split Available/Unavailable, manual validation) + Coupons screen (`/coupons`) + tests.
+- **Phase 5**: Checkout & Payment screen (`/checkout`) — Indian address CRUD/validation, UPI, Card (formatting/Luhn/brand detection/no persistence), Net Banking, COD (`< ₹5,000` rule), double-tap lock, processing state + tests.
+- **Phase 6**: Payment Success screen (`/order-success`) — immutable order snapshot, tasteful animation, Continue Shopping reset + tests.
+- **Phase 7–8**: Full E2E flow & responsive testing (`360px`–`1440px`), production build & console check, comprehensive `README.md` & `DESIGN_DECISIONS.md` documentation.
