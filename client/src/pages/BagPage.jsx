@@ -25,30 +25,30 @@ export default function BagPage() {
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
         {lastRemovedItem && (
-          <div className="mb-6 rounded-xl border border-[#E4DDD3] bg-white px-4 py-3 flex items-center justify-between gap-3 text-sm">
-            <span className="text-[#171614]">
-              Removed <strong>{lastRemovedItem.name}</strong> from your bag.
+          <div className="mb-6 rounded-xl border border-[#1F1B16]/10 bg-[#FDFBF7] px-4 py-3 flex items-center justify-between gap-3 text-sm">
+            <span className="text-[#1F1B16]">
+              Removed <strong className="font-semibold">{lastRemovedItem.name}</strong> from your bag
             </span>
             <button
               type="button"
               onClick={undoRemove}
-              className="font-semibold text-[#C85A32] hover:underline shrink-0 cursor-pointer"
+              className="font-medium text-[#B84A24] hover:underline shrink-0 cursor-pointer"
             >
               Undo
             </button>
           </div>
         )}
 
-        <div className="bg-white border border-[#E4DDD3] rounded-2xl p-10 text-center">
-          <div className="w-16 h-16 rounded-full bg-[#F1EBE1] border border-[#E4DDD3] mx-auto mb-5 flex items-center justify-center text-[#171614]">
+        <div className="bg-[#FDFBF7] border border-[#1F1B16]/10 rounded-xl p-10 text-center">
+          <div className="w-14 h-14 rounded-lg bg-[#EFE9DF] border border-[#1F1B16]/8 mx-auto mb-5 flex items-center justify-center text-[#5E554A]">
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="26"
-              height="26"
+              width="22"
+              height="22"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.6"
+              strokeWidth="1.5"
               aria-hidden="true"
             >
               <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
@@ -56,15 +56,15 @@ export default function BagPage() {
               <path d="M16 10a4 4 0 0 1-8 0" />
             </svg>
           </div>
-          <h1 className="font-editorial text-3xl font-semibold text-[#171614]">
+          <h1 className="font-editorial text-3xl font-medium text-[#1F1B16]">
             Your shopping bag is empty
           </h1>
-          <p className="text-sm text-[#5C5852] mt-2 max-w-md mx-auto">
-            Explore our curated watch collection across minimal, classic, chronograph, smart, adventure, and luxury lines.
+          <p className="text-sm text-[#5E554A] mt-2 max-w-md mx-auto">
+            Explore our curated watch collection across minimal, classic, chronograph, smart, adventure, and luxury lines
           </p>
           <Link
             to="/shop"
-            className="mt-6 inline-flex items-center justify-center rounded-full bg-[#171614] text-[#FAF7F2] px-7 py-3 text-sm font-semibold hover:bg-[#C85A32] transition-colors"
+            className="mt-6 inline-flex items-center justify-center rounded-lg bg-[#1F1B16] text-[#F7F4EE] px-6 py-3 text-sm font-medium hover:bg-[#B84A24] transition-colors duration-150"
           >
             Continue Shopping
           </Link>
@@ -75,18 +75,19 @@ export default function BagPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-[#E4DDD3]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-[#1F1B16]/10">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A7B4F]">
-            Step 02 &bull; Review Selection
-          </p>
-          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#171614] mt-1">
+          <div className="flex items-center gap-2.5 text-xs font-medium text-[#8C6D42] mb-1">
+            <span className="w-6 h-px bg-[#B84A24]" aria-hidden="true" />
+            <span>Step 2 of 5</span>
+          </div>
+          <h1 className="font-editorial text-3xl sm:text-4xl font-medium text-[#1F1B16]">
             Shopping Bag ({pricing.itemCount} {pricing.itemCount === 1 ? 'watch' : 'watches'})
           </h1>
         </div>
         <Link
           to="/shop"
-          className="text-sm font-semibold text-[#171614] hover:text-[#C85A32] transition-colors"
+          className="text-sm font-medium text-[#1F1B16] hover:text-[#B84A24] transition-colors duration-150"
         >
           &larr; Continue Shopping
         </Link>
@@ -96,13 +97,13 @@ export default function BagPage() {
       {couponNotice && (
         <div
           role="status"
-          className="mb-5 rounded-xl border border-[#C85A32]/30 bg-[#C85A32]/10 px-4 py-3 flex items-center justify-between gap-3 text-sm text-[#171614]"
+          className="mb-5 rounded-xl border border-[#B84A24]/30 bg-[#B84A24]/8 px-4 py-3 flex items-center justify-between gap-3 text-sm text-[#1F1B16]"
         >
           <span>{couponNotice}</span>
           <button
             type="button"
             onClick={dismissCouponNotice}
-            className="text-xs font-semibold text-[#C85A32] hover:underline shrink-0"
+            className="text-xs font-medium text-[#B84A24] hover:underline shrink-0 cursor-pointer"
           >
             Dismiss
           </button>
@@ -110,14 +111,14 @@ export default function BagPage() {
       )}
 
       {lastRemovedItem && (
-        <div className="mb-5 rounded-xl border border-[#E4DDD3] bg-white px-4 py-3 flex items-center justify-between gap-3 text-sm">
-          <span className="text-[#171614]">
-            Removed <strong>{lastRemovedItem.name}</strong> from your bag.
+        <div className="mb-5 rounded-xl border border-[#1F1B16]/10 bg-[#FDFBF7] px-4 py-3 flex items-center justify-between gap-3 text-sm">
+          <span className="text-[#1F1B16]">
+            Removed <strong className="font-semibold">{lastRemovedItem.name}</strong> from your bag
           </span>
           <button
             type="button"
             onClick={undoRemove}
-            className="font-semibold text-[#C85A32] hover:underline shrink-0 cursor-pointer"
+            className="font-medium text-[#B84A24] hover:underline shrink-0 cursor-pointer"
           >
             Undo
           </button>
@@ -130,18 +131,18 @@ export default function BagPage() {
           {/* Free Delivery Threshold Banner */}
           <div
             data-testid="delivery-threshold-banner"
-            className={`rounded-2xl border p-4 text-sm font-medium ${
+            className={`rounded-xl border p-4 text-sm font-medium ${
               pricing.isFreeDelivery
-                ? 'bg-[#2D6A4F]/10 border-[#2D6A4F]/25 text-[#2D6A4F]'
-                : 'bg-[#F1EBE1] border-[#E4DDD3] text-[#171614]'
+                ? 'bg-[#1E6B47]/8 border-[#1E6B47]/20 text-[#1E6B47]'
+                : 'bg-[#EFE9DF] border-[#1F1B16]/8 text-[#1F1B16]'
             }`}
           >
             {pricing.isFreeDelivery ? (
-              <span>You&apos;ve unlocked free delivery on this order.</span>
+              <span>Free delivery unlocked on this order</span>
             ) : (
               <span>
-                Add <strong>{formatINR(pricing.amountForFreeDelivery)}</strong> more for free delivery
-                (standard fee ₹49 on orders up to ₹999).
+                Add <strong className="font-semibold tabular-nums">{formatINR(pricing.amountForFreeDelivery)}</strong> more for free delivery
+                (standard fee ₹49 on orders up to ₹999)
               </span>
             )}
           </div>
@@ -161,26 +162,26 @@ export default function BagPage() {
         {/* Right: Coupons & Price Breakdown */}
         <aside className="lg:col-span-4 space-y-4 lg:sticky lg:top-24">
           {/* Coupon Box */}
-          <div className="bg-white border border-[#E4DDD3] rounded-2xl p-5">
+          <div className="bg-[#FDFBF7] border border-[#1F1B16]/10 rounded-xl p-5">
             <div className="flex items-center justify-between gap-2 mb-2">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#171614]">
-                Coupons &amp; Offers
+              <h2 className="text-sm font-semibold text-[#1F1B16]">
+                Coupons &amp; offers
               </h2>
               <Link
                 to="/coupons"
-                className="text-xs font-semibold text-[#C85A32] hover:underline"
+                className="text-xs font-medium text-[#B84A24] hover:underline"
               >
-                {appliedCoupon ? 'Change' : 'View All'}
+                {appliedCoupon ? 'Change' : 'View all'}
               </Link>
             </div>
 
             {appliedCoupon ? (
-              <div className="mt-2 rounded-xl border border-[#2D6A4F]/30 bg-[#2D6A4F]/5 p-3 flex items-center justify-between gap-3">
+              <div className="mt-2 rounded-lg border border-[#1E6B47]/25 bg-[#1E6B47]/6 p-3 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="text-xs font-bold tracking-wider text-[#171614]">
-                    {appliedCoupon.code} APPLIED
+                  <div className="text-xs font-mono font-semibold text-[#1F1B16]">
+                    {appliedCoupon.code} applied
                   </div>
-                  <div className="text-xs text-[#2D6A4F] font-medium mt-0.5">
+                  <div className="text-xs text-[#1E6B47] font-medium mt-0.5 tabular-nums">
                     Saving {formatINR(pricing.couponDiscount)}
                   </div>
                 </div>
@@ -188,7 +189,7 @@ export default function BagPage() {
                   type="button"
                   onClick={removeCoupon}
                   aria-label={`Remove coupon ${appliedCoupon.code}`}
-                  className="text-xs font-semibold text-[#9A3412] hover:underline shrink-0 cursor-pointer"
+                  className="text-xs font-medium text-[#B91C1C] hover:underline shrink-0 cursor-pointer"
                 >
                   Remove
                 </button>
@@ -196,22 +197,22 @@ export default function BagPage() {
             ) : (
               <Link
                 to="/coupons"
-                className="mt-2 flex items-center justify-between rounded-xl border border-dashed border-[#9A7B4F] bg-[#FAF7F2] px-4 py-3 text-sm font-medium text-[#171614] hover:bg-[#F1EBE1] transition-colors"
+                className="mt-2 flex items-center justify-between rounded-lg border border-dashed border-[#8C6D42]/60 bg-[#F7F4EE] px-4 py-3 text-sm font-medium text-[#1F1B16] hover:bg-[#EFE9DF] transition-colors duration-150"
               >
                 <span>Apply a coupon code</span>
-                <span className="text-[#C85A32] font-semibold">Browse &rarr;</span>
+                <span className="text-[#B84A24] font-medium">Browse &rarr;</span>
               </Link>
             )}
           </div>
 
           {/* Price Breakdown Card */}
-          <div className="bg-white border border-[#E4DDD3] rounded-2xl p-5 space-y-5">
+          <div className="bg-[#FDFBF7] border border-[#1F1B16]/10 rounded-xl p-5 space-y-5">
             <PriceBreakdown pricing={pricing} appliedCoupon={appliedCoupon} />
 
             <button
               type="button"
               onClick={() => navigate('/checkout')}
-              className="w-full py-3.5 px-6 rounded-xl bg-[#171614] text-[#FAF7F2] font-semibold text-sm hover:bg-[#C85A32] transition-colors cursor-pointer"
+              className="w-full py-3 px-6 rounded-lg bg-[#1F1B16] text-[#F7F4EE] font-medium text-sm hover:bg-[#B84A24] active:scale-[0.98] transition-[background-color,transform] duration-150 cursor-pointer tabular-nums"
             >
               Proceed to Checkout &bull; {formatINR(pricing.finalPayable)}
             </button>

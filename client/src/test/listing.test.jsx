@@ -58,7 +58,7 @@ describe('Phase 2 — Product Listing & Catalogue', () => {
     expect(screen.getByText('Tachymeter 42')).toBeInTheDocument();
     expect(screen.getByText('Aero Split-Second')).toBeInTheDocument();
 
-    const searchInput = screen.getByPlaceholderText(/Search by watch/i);
+    const searchInput = screen.getByPlaceholderText(/Search watches/i);
     await user.type(searchInput, 'Tachymeter');
     expect(screen.getAllByTestId(/^product-card-/)).toHaveLength(1);
 

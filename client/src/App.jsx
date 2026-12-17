@@ -13,7 +13,7 @@ function App() {
   return (
     <StoreProvider>
       <Router>
-        <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#171614]">
+        <div className="min-h-screen flex flex-col bg-[#F7F4EE] text-[#1F1B16]">
           <Navbar />
           <main className="flex-1">
             <Routes>

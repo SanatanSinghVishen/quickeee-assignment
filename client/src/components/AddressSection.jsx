@@ -87,27 +87,27 @@ export default function AddressSection({
   };
 
   const inputClass = (field) =>
-    `w-full rounded-xl border px-3.5 py-2 text-sm text-[#171614] bg-[#FAF7F2] focus:outline-none ${
+    `w-full rounded-lg border px-3.5 py-2 text-sm text-[#1F1B16] bg-[#F7F4EE] focus:outline-none transition-colors duration-150 ${
       errors[field]
-        ? 'border-[#9A3412] focus:border-[#9A3412]'
-        : 'border-[#E4DDD3] focus:border-[#171614]'
+        ? 'border-[#B91C1C] focus:border-[#B91C1C]'
+        : 'border-[#1F1B16]/12 focus:border-[#1F1B16]'
     }`;
 
   return (
     <section
       aria-labelledby="delivery-address-heading"
-      className="bg-white border border-[#E4DDD3] rounded-2xl p-5 sm:p-6"
+      className="bg-[#FDFBF7] border border-[#1F1B16]/10 rounded-xl p-5 sm:p-6"
     >
       <div className="flex items-center justify-between gap-3 mb-4">
         <div>
           <h2
             id="delivery-address-heading"
-            className="font-editorial text-2xl font-semibold text-[#171614]"
+            className="text-lg font-semibold text-[#1F1B16]"
           >
-            Delivery Address
+            Delivery address
           </h2>
-          <p className="text-xs text-[#5C5852]">
-            Select a saved address or add a new delivery location.
+          <p className="text-xs text-[#5E554A]">
+            Select a saved address or add a new delivery location
           </p>
         </div>
 
@@ -115,7 +115,7 @@ export default function AddressSection({
           <button
             type="button"
             onClick={openAddForm}
-            className="px-3.5 py-2 rounded-xl border border-[#171614] text-xs font-semibold text-[#171614] hover:bg-[#F1EBE1] transition-colors cursor-pointer shrink-0"
+            className="px-3.5 py-2 rounded-lg border border-[#1F1B16]/20 text-xs font-medium text-[#1F1B16] hover:bg-[#EFE9DF] transition-colors duration-150 cursor-pointer shrink-0"
           >
             + Add New Address
           </button>
@@ -130,10 +130,10 @@ export default function AddressSection({
               <div
                 key={addr.id}
                 data-testid={`address-option-${addr.id}`}
-                className={`rounded-xl border p-4 transition-all ${
+                className={`rounded-lg border p-4 transition-colors duration-150 ${
                   isSelected
-                    ? 'border-[#171614] bg-[#F1EBE1]/60 ring-1 ring-[#171614]'
-                    : 'border-[#E4DDD3] bg-[#FAF7F2]/50 hover:border-[#9A7B4F]'
+                    ? 'border-[#1F1B16] bg-[#EFE9DF]/70 ring-1 ring-[#1F1B16]'
+                    : 'border-[#1F1B16]/10 bg-[#F7F4EE]/60 hover:border-[#1F1B16]/30'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -143,25 +143,25 @@ export default function AddressSection({
                       name="deliveryAddress"
                       checked={isSelected}
                       onChange={() => onSelectAddress(addr.id)}
-                      className="mt-1 accent-[#C85A32]"
+                      className="mt-1 accent-[#B84A24]"
                     />
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-sm font-semibold text-[#171614]">
+                        <span className="text-sm font-semibold text-[#1F1B16]">
                           {addr.fullName}
                         </span>
                         {addr.label && (
-                          <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white border border-[#E4DDD3] text-[#5C5852]">
+                          <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-[#FDFBF7] border border-[#1F1B16]/10 text-[#5E554A]">
                             {addr.label}
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-[#5C5852] mt-1 leading-relaxed">
+                      <p className="text-xs text-[#5E554A] mt-1 leading-relaxed">
                         {addr.house}, {addr.street}, {addr.city}, {addr.state} —{' '}
-                        <strong className="text-[#171614]">{addr.pinCode}</strong>
+                        <strong className="font-medium text-[#1F1B16] tabular-nums">{addr.pinCode}</strong>
                       </p>
-                      <p className="text-xs text-[#5C5852] mt-0.5">
-                        Mobile: <span className="text-[#171614] font-medium">+91 {addr.mobile}</span>
+                      <p className="text-xs text-[#5E554A] mt-0.5 tabular-nums">
+                        Mobile: <span className="text-[#1F1B16] font-medium">+91 {addr.mobile}</span>
                       </p>
                     </div>
                   </label>
@@ -169,7 +169,7 @@ export default function AddressSection({
                   <button
                     type="button"
                     onClick={() => openEditForm(addr)}
-                    className="text-xs font-semibold text-[#C85A32] hover:underline shrink-0 cursor-pointer"
+                    className="text-xs font-medium text-[#B84A24] hover:underline shrink-0 cursor-pointer"
                   >
                     Edit
                   </button>
@@ -182,7 +182,7 @@ export default function AddressSection({
         <form onSubmit={handleSave} noValidate className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="addr-fullname" className="block text-xs font-semibold text-[#171614] mb-1">
+              <label htmlFor="addr-fullname" className="block text-xs font-medium text-[#1F1B16] mb-1">
                 Full Name *
               </label>
               <input
@@ -190,16 +190,16 @@ export default function AddressSection({
                 type="text"
                 value={form.fullName}
                 onChange={(e) => handleFieldChange('fullName', e.target.value)}
-                placeholder="e.g. Aarav Sharma"
+                placeholder="Aarav Sharma"
                 className={inputClass('fullName')}
               />
               {errors.fullName && (
-                <p className="text-xs text-[#9A3412] mt-1">{errors.fullName}</p>
+                <p className="text-xs text-[#B91C1C] mt-1">{errors.fullName}</p>
               )}
             </div>
 
             <div>
-              <label htmlFor="addr-mobile" className="block text-xs font-semibold text-[#171614] mb-1">
+              <label htmlFor="addr-mobile" className="block text-xs font-medium text-[#1F1B16] mb-1">
                 Mobile Number (10 digits) *
               </label>
               <input
@@ -213,14 +213,14 @@ export default function AddressSection({
                 className={inputClass('mobile')}
               />
               {errors.mobile && (
-                <p className="text-xs text-[#9A3412] mt-1">{errors.mobile}</p>
+                <p className="text-xs text-[#B91C1C] mt-1">{errors.mobile}</p>
               )}
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="addr-house" className="block text-xs font-semibold text-[#171614] mb-1">
+              <label htmlFor="addr-house" className="block text-xs font-medium text-[#1F1B16] mb-1">
                 House / Flat / Building *
               </label>
               <input
@@ -232,12 +232,12 @@ export default function AddressSection({
                 className={inputClass('house')}
               />
               {errors.house && (
-                <p className="text-xs text-[#9A3412] mt-1">{errors.house}</p>
+                <p className="text-xs text-[#B91C1C] mt-1">{errors.house}</p>
               )}
             </div>
 
             <div>
-              <label htmlFor="addr-street" className="block text-xs font-semibold text-[#171614] mb-1">
+              <label htmlFor="addr-street" className="block text-xs font-medium text-[#1F1B16] mb-1">
                 Street / Locality *
               </label>
               <input
@@ -249,14 +249,14 @@ export default function AddressSection({
                 className={inputClass('street')}
               />
               {errors.street && (
-                <p className="text-xs text-[#9A3412] mt-1">{errors.street}</p>
+                <p className="text-xs text-[#B91C1C] mt-1">{errors.street}</p>
               )}
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label htmlFor="addr-city" className="block text-xs font-semibold text-[#171614] mb-1">
+              <label htmlFor="addr-city" className="block text-xs font-medium text-[#1F1B16] mb-1">
                 City *
               </label>
               <input
@@ -268,12 +268,12 @@ export default function AddressSection({
                 className={inputClass('city')}
               />
               {errors.city && (
-                <p className="text-xs text-[#9A3412] mt-1">{errors.city}</p>
+                <p className="text-xs text-[#B91C1C] mt-1">{errors.city}</p>
               )}
             </div>
 
             <div>
-              <label htmlFor="addr-state" className="block text-xs font-semibold text-[#171614] mb-1">
+              <label htmlFor="addr-state" className="block text-xs font-medium text-[#1F1B16] mb-1">
                 State *
               </label>
               <input
@@ -285,12 +285,12 @@ export default function AddressSection({
                 className={inputClass('state')}
               />
               {errors.state && (
-                <p className="text-xs text-[#9A3412] mt-1">{errors.state}</p>
+                <p className="text-xs text-[#B91C1C] mt-1">{errors.state}</p>
               )}
             </div>
 
             <div>
-              <label htmlFor="addr-pincode" className="block text-xs font-semibold text-[#171614] mb-1">
+              <label htmlFor="addr-pincode" className="block text-xs font-medium text-[#1F1B16] mb-1">
                 PIN Code *
               </label>
               <input
@@ -304,7 +304,7 @@ export default function AddressSection({
                 className={inputClass('pinCode')}
               />
               {errors.pinCode && (
-                <p className="text-xs text-[#9A3412] mt-1">{errors.pinCode}</p>
+                <p className="text-xs text-[#B91C1C] mt-1">{errors.pinCode}</p>
               )}
             </div>
           </div>
@@ -312,7 +312,7 @@ export default function AddressSection({
           <div className="flex items-center gap-3 pt-2">
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-[#171614] text-[#FAF7F2] text-xs font-semibold hover:bg-[#C85A32] transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-lg bg-[#1F1B16] text-[#F7F4EE] text-xs font-medium hover:bg-[#B84A24] transition-colors duration-150 cursor-pointer"
             >
               {mode === 'edit' ? 'Save Changes' : 'Save & Use Address'}
             </button>
@@ -323,7 +323,7 @@ export default function AddressSection({
                 setEditingId(null);
                 setErrors({});
               }}
-              className="px-4 py-2.5 rounded-xl border border-[#E4DDD3] text-xs font-semibold text-[#5C5852] hover:text-[#171614] cursor-pointer"
+              className="px-4 py-2.5 rounded-lg border border-[#1F1B16]/12 text-xs font-medium text-[#5E554A] hover:text-[#1F1B16] transition-colors duration-150 cursor-pointer"
             >
               Cancel
             </button>

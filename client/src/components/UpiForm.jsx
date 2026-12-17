@@ -21,10 +21,10 @@ export default function UpiForm({
   return (
     <div className="space-y-4">
       <div>
-        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#5C5852] block mb-2.5">
-          Select UPI App
+        <span className="text-xs font-medium text-[#5E554A] block mb-2.5">
+          Select UPI app
         </span>
-        <div className="grid grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-3 gap-3">
           {UPI_APPS.map((app) => {
             const active = selectedApp === app.id;
             return (
@@ -33,10 +33,10 @@ export default function UpiForm({
                 type="button"
                 onClick={() => handleAppPick(app)}
                 aria-pressed={active}
-                className={`py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                className={`py-2.5 px-3 rounded-lg border text-xs font-medium transition-colors duration-150 cursor-pointer ${
                   active
-                    ? 'border-[#171614] bg-[#F1EBE1] text-[#171614] ring-1 ring-[#171614]'
-                    : 'border-[#E4DDD3] bg-[#FAF7F2] text-[#5C5852] hover:border-[#9A7B4F]'
+                    ? 'border-[#1F1B16] bg-[#EFE9DF] text-[#1F1B16] ring-1 ring-[#1F1B16]'
+                    : 'border-[#1F1B16]/12 bg-[#F7F4EE] text-[#5E554A] hover:border-[#1F1B16]/35'
                 }`}
               >
                 {app.name}
@@ -47,7 +47,7 @@ export default function UpiForm({
       </div>
 
       <div>
-        <label htmlFor="upi-id-input" className="block text-xs font-semibold text-[#171614] mb-1.5">
+        <label htmlFor="upi-id-input" className="block text-xs font-medium text-[#1F1B16] mb-1.5">
           Or Enter UPI ID
         </label>
         <input
@@ -55,20 +55,20 @@ export default function UpiForm({
           type="text"
           value={upiId}
           onChange={(e) => onUpiIdChange(e.target.value)}
-          placeholder="e.g. name@okicici (try fail@upi to test retry)"
-          className={`w-full rounded-xl border px-3.5 py-2.5 text-sm bg-[#FAF7F2] text-[#171614] focus:outline-none ${
+          placeholder="name@okicici"
+          className={`w-full rounded-lg border px-3.5 py-2.5 text-sm bg-[#F7F4EE] text-[#1F1B16] placeholder:text-[#7B7266] focus:outline-none transition-colors duration-150 ${
             upiId && !check.valid
-              ? 'border-[#9A3412] focus:border-[#9A3412]'
-              : 'border-[#E4DDD3] focus:border-[#171614]'
+              ? 'border-[#B91C1C] focus:border-[#B91C1C]'
+              : 'border-[#1F1B16]/12 focus:border-[#1F1B16]'
           }`}
         />
         {upiId && !check.valid && (
-          <p role="alert" className="text-xs text-[#9A3412] mt-1.5">
+          <p role="alert" className="text-xs text-[#B91C1C] mt-1.5">
             {check.error}
           </p>
         )}
-        <p className="text-[11px] text-[#5C5852] mt-1.5">
-          Mocked UPI verification — no real payment request is sent.
+        <p className="text-xs text-[#7B7266] mt-1.5">
+          Mocked UPI verification (enter fail@upi to test decline &amp; retry)
         </p>
       </div>
     </div>

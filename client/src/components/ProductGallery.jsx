@@ -16,10 +16,10 @@ export default function ProductGallery({ images = [], productName = '' }) {
               key={url + i}
               type="button"
               onClick={() => setSelectedIndex(i)}
-              className={`w-16 h-16 rounded-xl border p-1.5 flex items-center justify-center transition-all cursor-pointer bg-white ${
+              className={`w-16 h-16 rounded-lg border p-1.5 flex items-center justify-center transition-colors duration-150 cursor-pointer bg-[#FDFBF7] ${
                 activeIndex === i
-                  ? 'border-[#171614] ring-1 ring-[#171614]'
-                  : 'border-[#E4DDD3] hover:border-[#9A7B4F]'
+                  ? 'border-[#1F1B16] ring-1 ring-[#1F1B16]'
+                  : 'border-[#1F1B16]/12 hover:border-[#1F1B16]/35'
               }`}
             >
               <img
@@ -36,7 +36,7 @@ export default function ProductGallery({ images = [], productName = '' }) {
         </div>
       )}
 
-      <div className="flex-1 flex items-center justify-center bg-[#F1EBE1]/60 rounded-2xl p-6 md:p-10 min-h-[300px] md:min-h-[440px] border border-[#E4DDD3] overflow-hidden group">
+      <div className="flex-1 flex items-center justify-center bg-[#F6F2EB] rounded-xl p-6 md:p-10 min-h-[300px] md:min-h-[440px] border border-[#1F1B16]/10 overflow-hidden">
         <img
           key={currentImage}
           src={currentImage}
@@ -45,7 +45,7 @@ export default function ProductGallery({ images = [], productName = '' }) {
             e.currentTarget.onerror = null;
             e.currentTarget.src = '/placeholder.svg';
           }}
-          className="max-w-full max-h-[380px] object-contain transition-transform duration-300 group-hover:scale-105"
+          className="max-w-full max-h-[380px] object-contain rounded-lg"
         />
       </div>
     </div>

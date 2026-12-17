@@ -17,11 +17,11 @@ export default function CartItem({
   return (
     <article
       data-testid={`bag-item-${item.key}`}
-      className="bg-white border border-[#E4DDD3] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4"
+      className="bg-[#FDFBF7] border border-[#1F1B16]/10 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4"
     >
       <Link
         to={`/products/${item.slug}`}
-        className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-[#F6F2EB] p-2 shrink-0 flex items-center justify-center overflow-hidden border border-[#E4DDD3]"
+        className="w-24 h-24 sm:w-28 sm:h-28 rounded-lg bg-[#F6F2EB] p-2 shrink-0 flex items-center justify-center overflow-hidden border border-[#1F1B16]/8"
       >
         <img
           src={imageUrl}
@@ -30,49 +30,49 @@ export default function CartItem({
             e.currentTarget.onerror = null;
             e.currentTarget.src = '/placeholder.svg';
           }}
-          className="w-full h-full object-cover rounded-lg"
+          className="w-full h-full object-cover rounded-md"
         />
       </Link>
 
       <div className="flex-1 min-w-0 flex flex-col justify-between gap-3">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9A7B4F]">
+            <p className="text-xs font-medium text-[#8C6D42]">
               {item.brand}
             </p>
             <Link to={`/products/${item.slug}`}>
-              <h3 className="font-editorial text-xl font-semibold text-[#171614] hover:text-[#C85A32] transition-colors truncate">
+              <h3 className="text-base font-semibold text-[#1F1B16] hover:text-[#B84A24] transition-colors duration-150 truncate">
                 {item.name}
               </h3>
             </Link>
-            <p className="text-xs text-[#5C5852] mt-0.5">
+            <p className="text-xs text-[#5E554A] mt-0.5">
               {item.variant.dialColor} &bull; {item.variant.strapColor} {item.variant.strapMaterial} &bull; {item.variant.caseSize} &bull; {item.variant.finish}
             </p>
           </div>
 
           <div className="sm:text-right tabular-nums shrink-0">
-            <div className="text-lg font-bold text-[#171614]">{formatINR(linePrice)}</div>
+            <div className="text-lg font-semibold text-[#1F1B16]">{formatINR(linePrice)}</div>
             {lineMrp > linePrice && (
               <div className="flex sm:justify-end items-center gap-1.5 text-xs">
-                <span className="text-[#5C5852] line-through">{formatINR(lineMrp)}</span>
-                <span className="font-semibold text-[#C85A32]">
+                <span className="text-[#7B7266] line-through">{formatINR(lineMrp)}</span>
+                <span className="font-medium text-[#B84A24]">
                   {item.discountPercent}% off
                 </span>
               </div>
             )}
-            <div className="text-[11px] text-[#5C5852] mt-0.5">
+            <div className="text-xs text-[#7B7266] mt-0.5">
               {formatINR(item.unitPrice)} each
             </div>
           </div>
         </div>
 
         {/* Variant switcher + Quantity & Remove */}
-        <div className="pt-3 border-t border-[#E4DDD3]/70 flex flex-wrap items-center justify-between gap-3">
+        <div className="pt-3 border-t border-[#1F1B16]/8 flex flex-wrap items-center justify-between gap-3">
           {item.availableVariants && item.availableVariants.length > 1 ? (
             <div className="flex items-center gap-2">
               <label
                 htmlFor={`variant-select-${item.key}`}
-                className="text-xs font-medium text-[#5C5852]"
+                className="text-xs font-medium text-[#5E554A]"
               >
                 Variant:
               </label>
@@ -81,7 +81,7 @@ export default function CartItem({
                 aria-label={`Change variant for ${item.name}`}
                 value={item.variantId}
                 onChange={(e) => onVariantChange(item.key, e.target.value)}
-                className="text-xs font-medium text-[#171614] bg-[#FAF7F2] border border-[#E4DDD3] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#171614]"
+                className="text-xs font-medium text-[#1F1B16] bg-[#F7F4EE] border border-[#1F1B16]/12 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#1F1B16]"
               >
                 {item.availableVariants.map((variant) => (
                   <option
@@ -96,8 +96,8 @@ export default function CartItem({
               </select>
             </div>
           ) : (
-            <span className="text-xs text-[#5C5852]">
-              Finish: <strong className="text-[#171614]">{item.variant.finish}</strong>
+            <span className="text-xs text-[#5E554A]">
+              Finish: <strong className="font-medium text-[#1F1B16]">{item.variant.finish}</strong>
             </span>
           )}
 
@@ -112,7 +112,7 @@ export default function CartItem({
               type="button"
               onClick={() => onRemove(item.key)}
               aria-label={`Remove ${item.name} from bag`}
-              className="text-xs font-semibold text-[#5C5852] hover:text-[#9A3412] px-2.5 py-2 rounded-lg hover:bg-[#FEE2E2]/50 transition-colors cursor-pointer"
+              className="text-xs font-medium text-[#5E554A] hover:text-[#B91C1C] px-2.5 py-2 rounded-lg hover:bg-[#FEE2E2]/50 transition-colors duration-150 cursor-pointer"
             >
               Remove
             </button>

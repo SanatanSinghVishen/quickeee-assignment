@@ -98,16 +98,16 @@ export default function CheckoutPage() {
   if (bagItems.length === 0) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center">
-        <div className="bg-white border border-[#E4DDD3] rounded-2xl p-10">
-          <h1 className="font-editorial text-3xl font-semibold text-[#171614]">
+        <div className="bg-[#FDFBF7] border border-[#1F1B16]/10 rounded-xl p-10">
+          <h1 className="font-editorial text-3xl font-medium text-[#1F1B16]">
             Nothing in your bag to check out
           </h1>
-          <p className="text-sm text-[#5C5852] mt-2">
-            Add at least one watch to your shopping bag before proceeding to payment.
+          <p className="text-sm text-[#5E554A] mt-2">
+            Add at least one watch to your shopping bag before proceeding to payment
           </p>
           <Link
             to="/shop"
-            className="mt-6 inline-flex rounded-full bg-[#171614] text-[#FAF7F2] px-7 py-3 text-sm font-semibold hover:bg-[#C85A32] transition-colors"
+            className="mt-6 inline-flex rounded-lg bg-[#1F1B16] text-[#F7F4EE] px-6 py-3 text-sm font-medium hover:bg-[#B84A24] transition-colors duration-150"
           >
             Browse Watches
           </Link>
@@ -137,7 +137,6 @@ export default function CheckoutPage() {
     setPaymentError(null);
 
     setTimeout(() => {
-      // Optional mock failure path for testing retry behavior (fail@upi)
       if (effectiveMethod === 'upi' && upiId.trim().toLowerCase() === 'fail@upi') {
         setIsProcessing(false);
         submitLockRef.current = false;
@@ -149,7 +148,6 @@ export default function CheckoutPage() {
         address: selectedAddress,
         paymentMethodLabel: methodValidation.label,
       });
-      // Reset sensitive card state in memory immediately
       setCard(INITIAL_CARD_STATE);
       setIsProcessing(false);
       submitLockRef.current = false;
@@ -159,18 +157,19 @@ export default function CheckoutPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-28 lg:pb-12">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-[#E4DDD3]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-[#1F1B16]/10">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A7B4F]">
-            Step 04 &bull; Secure Mock Checkout
-          </p>
-          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#171614] mt-1">
+          <div className="flex items-center gap-2.5 text-xs font-medium text-[#8C6D42] mb-1">
+            <span className="w-6 h-px bg-[#B84A24]" aria-hidden="true" />
+            <span>Step 4 of 5</span>
+          </div>
+          <h1 className="font-editorial text-3xl sm:text-4xl font-medium text-[#1F1B16]">
             Checkout &amp; Payment
           </h1>
         </div>
         <Link
           to="/bag"
-          className="text-sm font-semibold text-[#171614] hover:text-[#C85A32] transition-colors"
+          className="text-sm font-medium text-[#1F1B16] hover:text-[#B84A24] transition-colors duration-150"
         >
           &larr; Back to Bag
         </Link>
@@ -189,22 +188,22 @@ export default function CheckoutPage() {
 
           <section
             aria-labelledby="payment-method-heading"
-            className="bg-white border border-[#E4DDD3] rounded-2xl p-5 sm:p-6 space-y-5"
+            className="bg-[#FDFBF7] border border-[#1F1B16]/10 rounded-xl p-5 sm:p-6 space-y-5"
           >
             <div>
               <h2
                 id="payment-method-heading"
-                className="font-editorial text-2xl font-semibold text-[#171614]"
+                className="text-lg font-semibold text-[#1F1B16]"
               >
-                Payment Method
+                Payment method
               </h2>
-              <p className="text-xs text-[#5C5852]">
-                Mocked payment environment — no real gateway is connected.
+              <p className="text-xs text-[#5E554A]">
+                Simulated checkout environment with no live payment gateway
               </p>
             </div>
 
             {/* Method Selector */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="radiogroup" aria-label="Payment method">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3" role="radiogroup" aria-label="Payment method">
               {[
                 { id: 'upi', label: 'UPI' },
                 { id: 'card', label: 'Card' },
@@ -220,12 +219,12 @@ export default function CheckoutPage() {
                     disabled={disabled}
                     aria-pressed={active}
                     onClick={() => handleMethodSelect(option.id)}
-                    className={`py-3 px-3 rounded-xl border text-xs font-semibold transition-all ${
+                    className={`py-3 px-3 rounded-lg border text-xs font-medium transition-colors duration-150 ${
                       disabled
-                        ? 'border-[#E4DDD3] bg-[#F1EBE1]/70 text-[#5C5852]/60 cursor-not-allowed'
+                        ? 'border-[#1F1B16]/8 bg-[#EFE9DF]/70 text-[#7B7266]/60 cursor-not-allowed'
                         : active
-                        ? 'border-[#171614] bg-[#171614] text-[#FAF7F2] cursor-pointer'
-                        : 'border-[#E4DDD3] bg-[#FAF7F2] text-[#171614] hover:border-[#9A7B4F] cursor-pointer'
+                        ? 'border-[#1F1B16] bg-[#1F1B16] text-[#F7F4EE] cursor-pointer'
+                        : 'border-[#1F1B16]/12 bg-[#F7F4EE] text-[#1F1B16] hover:border-[#1F1B16]/35 cursor-pointer'
                     }`}
                   >
                     {option.label}
@@ -237,16 +236,16 @@ export default function CheckoutPage() {
             {!pricing.isCodEligible && (
               <div
                 data-testid="cod-unavailable-notice"
-                className="rounded-xl border border-[#E4DDD3] bg-[#F1EBE1]/70 px-3.5 py-2.5 text-xs text-[#5C5852]"
+                className="rounded-lg border border-[#1F1B16]/10 bg-[#EFE9DF]/70 px-3.5 py-2.5 text-xs text-[#5E554A]"
               >
-                <strong className="text-[#171614]">Cash on Delivery unavailable:</strong> COD is
+                <strong className="font-semibold text-[#1F1B16]">Cash on Delivery unavailable:</strong> COD is
                 only available for orders strictly below {formatINR(PRICING_COD_LIMIT)}. Your
                 current payable amount is {formatINR(pricing.finalPayable)}.
               </div>
             )}
 
             {/* Active Payment Form */}
-            <div className="pt-2 border-t border-[#E4DDD3]">
+            <div className="pt-4 border-t border-[#1F1B16]/8">
               {effectiveMethod === 'upi' && (
                 <UpiForm
                   selectedApp={upiApp}
@@ -271,9 +270,9 @@ export default function CheckoutPage() {
               )}
 
               {effectiveMethod === 'cod' && pricing.isCodEligible && (
-                <div className="rounded-xl bg-[#2D6A4F]/10 border border-[#2D6A4F]/25 p-4 text-sm text-[#171614]">
-                  Pay <strong>{formatINR(pricing.finalPayable)}</strong> via cash or UPI at your
-                  doorstep upon delivery.
+                <div className="rounded-lg bg-[#1E6B47]/8 border border-[#1E6B47]/20 p-4 text-sm text-[#1F1B16]">
+                  Pay <strong className="font-semibold tabular-nums">{formatINR(pricing.finalPayable)}</strong> via cash or UPI at your
+                  doorstep upon delivery
                 </div>
               )}
             </div>
@@ -281,7 +280,7 @@ export default function CheckoutPage() {
             {paymentError && (
               <div
                 role="alert"
-                className="rounded-xl border border-[#FECACA] bg-[#FEE2E2]/70 px-4 py-3 text-xs font-semibold text-[#9A3412]"
+                className="rounded-lg border border-[#FECACA] bg-[#FEE2E2]/70 px-4 py-3 text-xs font-medium text-[#B91C1C]"
               >
                 {paymentError}
               </div>
@@ -304,13 +303,13 @@ export default function CheckoutPage() {
       </div>
 
       {/* Mobile Sticky Bottom Pay Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-[#E4DDD3] bg-[#FAF7F2]/95 backdrop-blur-md px-4 py-3 shadow-lg">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-[#1F1B16]/10 bg-[#F7F4EE]/95 backdrop-blur-sm px-4 py-3 shadow-[0_-4px_20px_rgba(31,27,22,0.06)]">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           <div className="tabular-nums">
-            <span className="text-[11px] uppercase tracking-wider text-[#5C5852] block">
+            <span className="text-xs text-[#7B7266] block">
               Payable
             </span>
-            <span className="text-lg font-bold text-[#171614]">
+            <span className="text-lg font-semibold text-[#1F1B16]">
               {formatINR(pricing.finalPayable)}
             </span>
           </div>
@@ -318,10 +317,10 @@ export default function CheckoutPage() {
             type="button"
             onClick={handlePay}
             disabled={isPayDisabled || isProcessing}
-            className={`flex-1 max-w-xs py-3 px-5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
+            className={`flex-1 max-w-xs py-3 px-5 rounded-lg text-sm font-medium transition-[background-color,transform] duration-150 flex items-center justify-center gap-2 tabular-nums ${
               isPayDisabled || isProcessing
-                ? 'bg-[#E4DDD3] text-[#5C5852] cursor-not-allowed'
-                : 'bg-[#171614] text-[#FAF7F2] hover:bg-[#C85A32] cursor-pointer'
+                ? 'bg-[#EFE9DF] text-[#7B7266] cursor-not-allowed'
+                : 'bg-[#1F1B16] text-[#F7F4EE] hover:bg-[#B84A24] active:scale-[0.98] cursor-pointer'
             }`}
           >
             {isProcessing ? (
