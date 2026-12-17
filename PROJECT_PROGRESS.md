@@ -2,7 +2,7 @@
 
 ## Current Status
 - **Active Branch**: `feature/chronova-watch-store` (branched from `main` at `f763da1`)
-- **Current Phase**: Phase 2 Complete — Watch Catalogue & Product Listing Verified
+- **Current Phase**: Phase 3 Complete — Persistent Shopping Bag & Pricing Verified
 - **Author Configuration**: `Sanatan Singh Vishen`
 
 ---
@@ -125,3 +125,18 @@
    - Total suite: **22/22 passed**, 0 failed.
 3. **Lint & Build**: `oxlint` (0 warnings, 0 errors); `vite build` passed in 298ms.
 4. **Next Phase**: Phase 3 — Implement the Shopping Bag screen (`/bag`), item quantity steppers, inline variant switching, price breakdown, free delivery progress, and coupon bar.
+
+
+---
+
+## Phase 3 — Shopping Bag & Pricing Engine Report
+
+1. **Implemented**:
+   - Created `QuantityStepper.jsx`, `CartItem.jsx` (with live inline variant selector), `PriceBreakdown.jsx`, and `BagPage.jsx` (`/bag`).
+   - Enforced delivery fee rules (`> ₹999` free delivery, `<= ₹999` ₹49 fee, exact `"Add ₹X more for free delivery"` calculation).
+   - Added Undo after item removal, applied coupon summary & removal, auto-invalidation of ineligible coupons when subtotal drops, empty bag state, and `localStorage` persistence.
+2. **Tests Written & Executed**:
+   - `src/test/bag.test.jsx`: 3/3 passed (empty state, quantity/variant/delivery threshold/persistence/undo, coupon auto-invalidation).
+   - Total suite: **25/25 passed**, 0 failed.
+3. **Lint & Build**: `oxlint` (0 warnings, 0 errors); `vite build` passed in 957ms.
+4. **Next Phase**: Phase 4 — Build the Coupons screen (`/coupons`) with Available/Unavailable split, manual code entry, Best Offer highlight, terms expansion, and single-coupon enforcement.
