@@ -1,16 +1,20 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import ProductGallery from '../components/ProductGallery';
 import VariantSelector from '../components/VariantSelector';
 import { getProductBySlug } from '../api/products';
 import { formatINR } from '../utils/currency';
+import { useStore } from '../context/storeContextValue';
 
 export default function ProductPage() {
   const { slug } = useParams();
+  const navigate = useNavigate();
+  const { addToBag } = useStore();
   const [product, setProduct] = useState(null);
   const [selectedVariant, setSelectedVariant] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [addedFeedback, setAddedFeedback] = useState(false);
 
   useEffect(() => {
     let ignore = false;
@@ -33,6 +37,15 @@ export default function ProductPage() {
       ignore = true;
     };
   }, [slug]);
+
+  const handleAdd = () => {
+    if (!product || !selectedVariant || !selectedVariant.inStock) return;
+    const res = addToBag(product.id, selectedVariant.id, 1);
+    if (res.added) {
+      setAddedFeedback(true);
+      setTimeout(() => setAddedFeedback(false), 1500);
+    }
+  };
 
   if (loading) {
     return (
@@ -115,6 +128,58 @@ export default function ProductPage() {
               selectedVariant={selectedVariant}
               onVariantChange={setSelectedVariant}
             />
+          </div>
+
+          {selectedVariant && (
+            <div className="bg-white border border-[#E4DDD3] rounded-xl p-4 grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <span className="text-[#5C5852] block">Dial</span>
+                <span className="font-semibold text-[#171614]">{selectedVariant.dialColor}</span>
+              </div>
+              <div>
+                <span className="text-[#5C5852] block">Case Size</span>
+                <span className="font-semibold text-[#171614]">{selectedVariant.caseSize}</span>
+              </div>
+              <div>
+                <span className="text-[#5C5852] block">Strap</span>
+                <span className="font-semibold text-[#171614]">
+                  {selectedVariant.strapColor} {selectedVariant.strapMaterial}
+                </span>
+              </div>
+              <div>
+                <span className="text-[#5C5852] block">Finish</span>
+                <span className="font-semibold text-[#171614]">{selectedVariant.finish}</span>
+              </div>
+            </div>
+          )}
+
+          <div className="flex flex-col sm:flex-row gap-3">
+            <button
+              type="button"
+              disabled={!selectedVariant?.inStock}
+              onClick={handleAdd}
+              className={`flex-1 py-3.5 px-6 rounded-xl text-sm font-semibold transition-all ${
+                !selectedVariant?.inStock
+                  ? 'bg-[#F1EBE1] text-[#5C5852] cursor-not-allowed border border-[#E4DDD3]'
+                  : addedFeedback
+                  ? 'bg-[#2D6A4F] text-white'
+                  : 'bg-[#171614] text-[#FAF7F2] hover:bg-[#C85A32] cursor-pointer'
+              }`}
+            >
+              {!selectedVariant?.inStock
+                ? 'Currently Out of Stock'
+                : addedFeedback
+                ? 'Added to Bag ✓'
+                : 'Add to Shopping Bag'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate('/bag')}
+              className="py-3.5 px-5 rounded-xl border border-[#171614] text-sm font-semibold text-[#171614] hover:bg-[#F1EBE1] transition-colors cursor-pointer"
+            >
+              View Bag
+            </button>
           </div>
 
           {product.description && (

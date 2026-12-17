@@ -2,7 +2,7 @@
 
 ## Current Status
 - **Active Branch**: `feature/chronova-watch-store` (branched from `main` at `f763da1`)
-- **Current Phase**: Phase 1 Complete — Rebranding & Domain Migration Verified
+- **Current Phase**: Phase 2 Complete — Watch Catalogue & Product Listing Verified
 - **Author Configuration**: `Sanatan Singh Vishen`
 
 ---
@@ -108,3 +108,20 @@
 6. **Lint & Build**: `oxlint` (0 warnings, 0 errors); `vite build` passed in 329ms.
 7. **Known Issues**: Full 12+ watch catalogue, cart state, coupon engine, checkout, and success screen pending Phases 2–6.
 8. **Next Phase**: Phase 2 — Build 12-watch catalogue with cohesive watch photography, filters, sorting, search, wishlist, functional variant selection, and Add to Bag.
+
+
+---
+
+## Phase 2 — Product Listing & Watch Catalogue Report
+
+1. **Implemented**:
+   - Expanded `client/src/api/mockData.js` to 12 watches across all 6 categories (`Minimal`, `Classic`, `Chronograph`, `Smart`, `Adventure`, `Luxury`), with watch-specific variants (dial colour, strap colour & material, case size, finish) and dynamically computed discount %.
+   - Generated and bundled 12 cohesive studio watch images in `client/public/images/watches/*.jpg`.
+   - Implemented pure domain modules (`pricing.js`, `coupons.js`, `validation.js`, `orders.js`) and shared `StoreContext` with `localStorage` persistence.
+   - Built `ShopPage.jsx`, `ProductCard.jsx`, and `ProductPage.jsx` with category tabs, price filter, in-stock filter, wishlist save toggle, search, sorting (Featured, Price Low-High, Price High-Low, Highest Discount), functional variant selection, Add to Bag, live bag badge, skeleton loading state, and empty filter state.
+2. **Tests Written & Executed**:
+   - `src/test/domain.test.js`: 14/14 passed (pricing, delivery threshold, COD eligibility, hydration, coupons, address/UPI/card validation, order snapshot).
+   - `src/test/listing.test.jsx`: 4/4 passed (12 products, sorting, filtering/search/empty state, variant selection, bag count, out-of-stock blocking).
+   - Total suite: **22/22 passed**, 0 failed.
+3. **Lint & Build**: `oxlint` (0 warnings, 0 errors); `vite build` passed in 298ms.
+4. **Next Phase**: Phase 3 — Implement the Shopping Bag screen (`/bag`), item quantity steppers, inline variant switching, price breakdown, free delivery progress, and coupon bar.

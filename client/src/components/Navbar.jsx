@@ -1,8 +1,11 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import { BRAND } from '../config/brand';
+import { useStore } from '../context/storeContextValue';
 
-export default function Navbar({ bagCount = 0 }) {
+export default function Navbar() {
+  const { pricing } = useStore();
+  const bagCount = pricing.itemCount;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
 
@@ -19,7 +22,6 @@ export default function Navbar({ bagCount = 0 }) {
   return (
     <header className="sticky top-0 z-40 border-b border-[#E4DDD3] bg-[#FAF7F2]/95 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Brand Wordmark */}
         <Link to="/shop" className="flex items-center gap-3 group shrink-0">
           <img
             src="/favicon.svg"
@@ -36,7 +38,6 @@ export default function Navbar({ bagCount = 0 }) {
           </div>
         </Link>
 
-        {/* Desktop Nav */}
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
           <Link to="/shop" className={navLinkClass(isCatalogActive)}>
             Timepieces
@@ -49,7 +50,6 @@ export default function Navbar({ bagCount = 0 }) {
           </Link>
         </nav>
 
-        {/* Right Actions */}
         <div className="flex items-center gap-3">
           <Link
             to="/bag"
@@ -104,7 +104,6 @@ export default function Navbar({ bagCount = 0 }) {
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-[#E4DDD3] bg-[#FAF7F2] px-4 py-3 space-y-1">
           <Link
