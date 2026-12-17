@@ -2,7 +2,7 @@
 
 ## Current Status
 - **Active Branch**: `feature/chronova-watch-store` (branched from `main` at `f763da1`)
-- **Current Phase**: Phase 5 Complete — Checkout & Mocked Payment Methods Verified
+- **Current Phase**: Phase 6 Complete — Payment Success & E2E Flow Verified
 - **Author Configuration**: `Sanatan Singh Vishen`
 
 ---
@@ -172,3 +172,17 @@
    - Total suite: **31/31 passed**, 0 failed.
 3. **Lint & Build**: `oxlint` (0 warnings, 0 errors); `vite build` passed in 531ms.
 4. **Next Phase**: Phase 6 — Implement Payment Success screen (`/order-success`) with immutable order snapshot, tasteful animation, receipt download option, and Continue Shopping reset.
+
+
+---
+
+## Phase 6 — Payment Success & E2E Flow Report
+
+1. **Implemented**:
+   - Created `OrderSuccessPage.jsx` (`/order-success`) displaying animated confirmation checkmark, Order ID (`CHR-YYYY-XXXXXX`), amount paid, payment method, order date & time, estimated delivery date, delivery address snapshot, purchased watch items with variants & quantities, and downloadable `.txt` receipt.
+   - Wired Continue Shopping action to clear the purchased bag and applied coupon, reset checkout state, preserve the order record, and navigate back to `/shop`.
+2. **Tests Written & Executed**:
+   - `src/test/orderSuccessAndE2E.test.jsx`: 1/1 full 19-step end-to-end journey passed (Product Listing -> Variant -> Bag -> Quantity/Remove -> Coupons -> Apply -> Bag Totals -> Checkout -> Address -> UPI -> Processing -> Order Success -> Continue Shopping -> Empty Bag).
+   - Total suite: **32/32 passed** across 7 test files, 0 failed.
+3. **Lint & Build**: `oxlint` (0 warnings, 0 errors); `vite build` passed in 460ms.
+4. **Next Phase**: Phase 7–8 — Live browser verification across mobile (`360px`–`390px`) and desktop (`1024px`–`1440px`) viewports, production console/image audit, `README.md`, and `DESIGN_DECISIONS.md`.
