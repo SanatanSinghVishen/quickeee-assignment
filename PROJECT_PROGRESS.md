@@ -2,7 +2,7 @@
 
 ## Current Status
 - **Active Branch**: `feature/chronova-watch-store` (branched from `main` at `f763da1`)
-- **Current Phase**: Phase 0 Complete — Repository Audit & Baseline Verified
+- **Current Phase**: Phase 1 Complete — Rebranding & Domain Migration Verified
 - **Author Configuration**: `Sanatan Singh Vishen`
 
 ---
@@ -88,3 +88,23 @@
 - **Phase 5**: Checkout & Payment screen (`/checkout`) — Indian address CRUD/validation, UPI, Card (formatting/Luhn/brand detection/no persistence), Net Banking, COD (`< ₹5,000` rule), double-tap lock, processing state + tests.
 - **Phase 6**: Payment Success screen (`/order-success`) — immutable order snapshot, tasteful animation, Continue Shopping reset + tests.
 - **Phase 7–8**: Full E2E flow & responsive testing (`360px`–`1440px`), production build & console check, comprehensive `README.md` & `DESIGN_DECISIONS.md` documentation.
+
+
+---
+
+## Phase 1 — Rebranding & Domain Migration Report
+
+1. **Implemented**:
+   - Rebranded identity to **CHRONOVA** (*"Every Second Has a Style."*) across `index.html`, `Navbar`, `Footer`, `favicon.svg`, `placeholder.svg`, and pages.
+   - Added `client/src/config/brand.js` (configurable `AUTHOR_NAME`) and `client/src/utils/currency.js` (`formatINR`).
+   - Added `client/src/domain/pricing.js` (`calculateDiscountPercent`).
+   - Updated `Footer.jsx` to always display `"Made with ❤️ by Sanatan Singh Vishen"` on every route.
+   - Replaced smartphone/1Fi data with initial watch schema in `client/src/api/mockData.js` and removed `axios` backend coupling.
+   - Installed Vitest (`5.1.2`), Testing Library (`@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`), and `jsdom`.
+2. **Existing Components Reused**: `Navbar`, `Footer`, `ProductCard`, `ProductGallery`, `VariantSelector`, `ShopPage`, `ProductPage`, `imageHelper.js`, `vercel.json`.
+3. **New Files Created**: `client/src/config/brand.js`, `client/src/utils/currency.js`, `client/src/domain/pricing.js`, `client/src/test/setup.js`, `client/src/test/branding.test.jsx`.
+4. **Files Removed**: `server/` directory, `render.yaml`, `client/public/images/` (smartphone images), `client/public/icons.svg`, `client/src/assets/hero.png`, `client/src/assets/vite.svg`, `EMIPlanCard.jsx`, `EMIPlanList.jsx`, `ProceedButton.jsx`, `CheckoutModal.jsx`, `ShopTabs.jsx`.
+5. **Tests Written & Executed**: `src/test/branding.test.jsx` — 4/4 passed (`vitest run`).
+6. **Lint & Build**: `oxlint` (0 warnings, 0 errors); `vite build` passed in 329ms.
+7. **Known Issues**: Full 12+ watch catalogue, cart state, coupon engine, checkout, and success screen pending Phases 2–6.
+8. **Next Phase**: Phase 2 — Build 12-watch catalogue with cohesive watch photography, filters, sorting, search, wishlist, functional variant selection, and Add to Bag.

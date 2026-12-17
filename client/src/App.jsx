@@ -4,16 +4,29 @@ import Footer from './components/Footer';
 import ShopPage from './pages/ShopPage';
 import ProductPage from './pages/ProductPage';
 
+function PlaceholderRoute({ title }) {
+  return (
+    <div className="max-w-4xl mx-auto px-4 py-16 text-center">
+      <h1 className="font-editorial text-3xl font-semibold text-[#171614]">{title}</h1>
+    </div>
+  );
+}
+
 function App() {
   return (
     <Router>
-      <div className="min-h-screen flex flex-col bg-white font-[Inter,sans-serif] text-[#121212]">
-        <Navbar />
-        <main className="pt-20 flex-1">
+      <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#171614]">
+        <Navbar bagCount={0} />
+        <main className="flex-1">
           <Routes>
             <Route path="/" element={<Navigate to="/shop" replace />} />
             <Route path="/shop" element={<ShopPage />} />
             <Route path="/products/:slug" element={<ProductPage />} />
+            <Route path="/bag" element={<PlaceholderRoute title="Shopping Bag" />} />
+            <Route path="/coupons" element={<PlaceholderRoute title="Coupons" />} />
+            <Route path="/checkout" element={<PlaceholderRoute title="Checkout & Payment" />} />
+            <Route path="/order-success" element={<PlaceholderRoute title="Order Confirmed" />} />
+            <Route path="*" element={<Navigate to="/shop" replace />} />
           </Routes>
         </main>
         <Footer />

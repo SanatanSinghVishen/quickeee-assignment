@@ -1,83 +1,100 @@
-import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useState } from 'react';
+import { BRAND } from '../config/brand';
 
-export default function Navbar() {
+export default function Navbar({ bagCount = 0 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
 
-  const isShopActive = location.pathname.startsWith('/shop') || location.pathname.startsWith('/products');
+  const isCatalogActive =
+    location.pathname.startsWith('/shop') || location.pathname.startsWith('/products');
+  const isBagActive = location.pathname.startsWith('/bag');
+  const isCouponsActive = location.pathname.startsWith('/coupons');
+
+  const navLinkClass = (active) =>
+    `text-sm font-medium transition-colors duration-150 ${
+      active ? 'text-[#C85A32]' : 'text-[#5C5852] hover:text-[#171614]'
+    }`;
 
   return (
-    <nav className="fixed top-4 left-0 right-0 z-50 mx-auto max-w-6xl px-4">
-      <div className="flex items-center justify-between px-6 py-3 transition-all duration-300 rounded-2xl border border-[#6C28D9]/20 bg-white/95 backdrop-blur-md shadow-lg shadow-[#6C28D9]/5">
-        {/* Logo */}
-        <Link to="/shop" className="flex items-center gap-2.5 group">
+    <header className="sticky top-0 z-40 border-b border-[#E4DDD3] bg-[#FAF7F2]/95 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        {/* Brand Wordmark */}
+        <Link to="/shop" className="flex items-center gap-3 group shrink-0">
           <img
             src="/favicon.svg"
-            alt="1Fi Logo"
-            className="w-8 h-8 transition-transform duration-200 group-hover:scale-105"
+            alt={`${BRAND.name} mark`}
+            className="w-9 h-9 rounded-lg transition-transform duration-200 group-hover:scale-105"
           />
-          <span className="text-xl font-bold text-[#121212] tracking-tight">
-            1Fi
-          </span>
-          <span className="hidden sm:inline-block text-[11px] font-semibold text-[#6C28D9] bg-[#EFDAFF] px-2 py-0.5 rounded-full">
-            Marketplace
-          </span>
+          <div className="leading-none">
+            <span className="font-editorial text-2xl font-semibold tracking-[0.14em] text-[#171614] block">
+              {BRAND.name}
+            </span>
+            <span className="text-[10px] tracking-[0.12em] uppercase text-[#5C5852] hidden sm:block mt-0.5">
+              {BRAND.tagline}
+            </span>
+          </div>
         </Link>
 
-        {/* Nav Links */}
-        <div className="hidden md:flex items-center gap-8">
-          <Link
-            to="/shop"
-            className={`text-sm font-semibold transition-colors duration-200 ${
-              isShopActive ? 'text-[#6C28D9]' : 'text-gray-600 hover:text-[#6C28D9]'
-            }`}
-          >
-            Shop
+        {/* Desktop Nav */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
+          <Link to="/shop" className={navLinkClass(isCatalogActive)}>
+            Timepieces
           </Link>
-          <a
-            href="#how-it-works"
-            onClick={(e) => {
-              e.preventDefault();
-              const el = document.getElementById('how-it-works');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="text-sm font-medium text-gray-500 hover:text-[#6C28D9] transition-colors"
-          >
-            How it Works
-          </a>
-          <span className="text-sm font-medium text-gray-400 cursor-default flex items-center gap-1">
-            Calculator
-            <span className="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.2 rounded font-normal">Soon</span>
-          </span>
-        </div>
+          <Link to="/coupons" className={navLinkClass(isCouponsActive)}>
+            Offers &amp; Coupons
+          </Link>
+          <Link to="/bag" className={navLinkClass(isBagActive)}>
+            Shopping Bag
+          </Link>
+        </nav>
 
-        {/* CTA */}
+        {/* Right Actions */}
         <div className="flex items-center gap-3">
           <Link
-            to="/shop"
-            className="hidden md:flex rounded-xl py-2 hover:bg-[#8852e1] bg-[#6C28D9] px-4 text-white font-semibold text-sm items-center gap-1.5 hover:border-b-[3px] hover:border-b-[#5300d9]/90 transition-all duration-100 ease-in-out shadow-sm shadow-[#6C28D9]/20"
+            to="/bag"
+            aria-label={`Shopping bag, ${bagCount} items`}
+            className="inline-flex items-center gap-2 rounded-full border border-[#E4DDD3] bg-white px-4 py-2 text-sm font-medium text-[#171614] hover:border-[#171614] transition-colors"
           >
-            Browse Products
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M7 7h10v10" />
-              <path d="M7 17 17 7" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
             </svg>
+            <span className="hidden sm:inline">Bag</span>
+            <span
+              data-testid="bag-count-badge"
+              className="tabular-nums min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#171614] text-[#FAF7F2] text-xs font-semibold inline-flex items-center justify-center"
+            >
+              {bagCount}
+            </span>
           </Link>
 
-          {/* Mobile menu button */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl text-gray-700 hover:bg-gray-100 active:bg-gray-200 transition-colors"
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="md:hidden p-2 rounded-lg border border-[#E4DDD3] bg-white text-[#171614] hover:bg-[#F1EBE1] transition-colors"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M18 6 6 18" />
                 <path d="m6 6 12 12" />
               </svg>
             ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 6h16" />
                 <path d="M4 12h16" />
                 <path d="M4 18h16" />
@@ -87,39 +104,38 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile dropdown menu */}
+      {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden mt-2 p-4 rounded-2xl border border-[#6C28D9]/20 bg-white/98 backdrop-blur-md shadow-xl flex flex-col gap-3 animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="md:hidden border-t border-[#E4DDD3] bg-[#FAF7F2] px-4 py-3 space-y-1">
           <Link
             to="/shop"
             onClick={() => setMobileMenuOpen(false)}
-            className="text-sm font-semibold text-[#6C28D9] px-3 py-2 rounded-xl bg-[#6C28D9]/10"
+            className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
+              isCatalogActive ? 'bg-[#F1EBE1] text-[#C85A32]' : 'text-[#171614]'
+            }`}
           >
-            Shop Marketplace
+            Timepieces
           </Link>
-          <a
-            href="#how-it-works"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              const el = document.getElementById('how-it-works');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="text-sm font-medium text-gray-600 hover:text-[#6C28D9] px-3 py-2 rounded-xl hover:bg-gray-50"
+          <Link
+            to="/coupons"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
+              isCouponsActive ? 'bg-[#F1EBE1] text-[#C85A32]' : 'text-[#171614]'
+            }`}
           >
-            How it Works
-          </a>
-          <div className="pt-2 border-t border-gray-100">
-            <Link
-              to="/shop"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 rounded-xl py-2.5 bg-[#6C28D9] text-white font-semibold text-sm"
-            >
-              Browse Products
-            </Link>
-          </div>
+            Offers &amp; Coupons
+          </Link>
+          <Link
+            to="/bag"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
+              isBagActive ? 'bg-[#F1EBE1] text-[#C85A32]' : 'text-[#171614]'
+            }`}
+          >
+            Shopping Bag ({bagCount})
+          </Link>
         </div>
       )}
-    </nav>
+    </header>
   );
 }

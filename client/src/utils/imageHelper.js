@@ -1,13 +1,10 @@
 /**
- * Helper to resolve product image URLs.
- * Static product images are bundled directly in client/public/images/
- * and served by the frontend CDN (Vercel / Render / Vite), avoiding
- * dependency on backend server latency or cold starts.
+ * Resolves local static watch imagery bundled in client/public/images/watches/
+ * with a fallback to the Chronova watch placeholder SVG.
  */
 export function getProductImageUrl(imagePath) {
   if (!imagePath) return '/placeholder.svg';
 
-  // Absolute URL or data URI
   if (
     imagePath.startsWith('http://') ||
     imagePath.startsWith('https://') ||
@@ -16,6 +13,5 @@ export function getProductImageUrl(imagePath) {
     return imagePath;
   }
 
-  // Ensure leading slash for root-relative path
   return imagePath.startsWith('/') ? imagePath : `/${imagePath}`;
 }
