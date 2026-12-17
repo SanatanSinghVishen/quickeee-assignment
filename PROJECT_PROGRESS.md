@@ -2,7 +2,7 @@
 
 ## Current Status
 - **Active Branch**: `feature/chronova-watch-store` (branched from `main` at `f763da1`)
-- **Current Phase**: Phase 4 Complete — Coupon Engine & Screen Verified
+- **Current Phase**: Phase 5 Complete — Checkout & Mocked Payment Methods Verified
 - **Author Configuration**: `Sanatan Singh Vishen`
 
 ---
@@ -155,3 +155,20 @@
    - Total suite: **27/27 passed**, 0 failed.
 3. **Lint & Build**: `oxlint` (0 warnings, 0 errors); `vite build` passed in 441ms.
 4. **Next Phase**: Phase 5 — Build Checkout & Payment (`/checkout`) with Indian delivery address management, sticky mobile / desktop side-panel order summary, UPI, Card (Luhn/brand detection/no persistence), Net Banking, COD (`< ₹5,000`), and double-tap-locked Pay button.
+
+
+---
+
+## Phase 5 — Checkout & Mocked Payment Methods Report
+
+1. **Implemented**:
+   - Created `AddressSection.jsx` (saved address list, Add/Edit Indian delivery address with validation for full name, 10-digit mobile, street/house/city/state, 6-digit PIN code).
+   - Created `UpiForm.jsx` (Google Pay, PhonePe, Paytm quick picks + UPI ID validation + `fail@upi` mock failure retry path).
+   - Created `CardForm.jsx` (grouped 4-digit card input, Visa/Mastercard/RuPay detection, Luhn checksum, MM/YY expiry & CVV validation, zero sensitive data persistence).
+   - Created `BankSelector.jsx` (popular banks quick picks + full Indian bank dropdown).
+   - Created `OrderSummary.jsx` and `CheckoutPage.jsx` (`/checkout`) with desktop sticky side panel, mobile sticky bottom Pay bar, COD `< ₹5,000` enforcement, processing spinner, and ref-locked double-tap prevention.
+2. **Tests Written & Executed**:
+   - `src/test/checkout.test.jsx`: 4/4 passed (address validation & add, COD `< ₹5,000` vs `>= ₹5,000`, UPI validation/`fail@upi`/card brand & formatting/double-click lock/zero storage leak, net banking).
+   - Total suite: **31/31 passed**, 0 failed.
+3. **Lint & Build**: `oxlint` (0 warnings, 0 errors); `vite build` passed in 531ms.
+4. **Next Phase**: Phase 6 — Implement Payment Success screen (`/order-success`) with immutable order snapshot, tasteful animation, receipt download option, and Continue Shopping reset.
